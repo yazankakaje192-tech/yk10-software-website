@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yk10-software.netlify.app/sitemap.xml
+Sitemap: https://yk10.sy/sitemap.xml
