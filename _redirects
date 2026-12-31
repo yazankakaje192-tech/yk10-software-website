@@ -2,3 +2,4 @@
 https://yk10-software.netlify.app/* https://yk10.sy/:splat 301!
 # ملفات الشغل ما بتنفتح للزوار
 /tools/* /404.html 404!
+/netlify/* /404.html 404!

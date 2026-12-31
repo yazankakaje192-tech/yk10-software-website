@@ -344,3 +344,6 @@ html[dir="ltr"] .pr-n { text-align: left; }
 .pr h3 a { text-decoration: underline; text-decoration-color: rgba(212, 175, 55, .55); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .pr h3 a:hover { text-decoration-color: currentColor; }
 .pr-t.full h3 a { text-decoration-color: rgba(20, 17, 10, .4); }
+
+/* مكان للمساعد وزر الواتساب بأسفل القصة عالموبايل */
+@media (max-width: 600px) { .st-foot { gap: 14px; } .st-bar { width: 22vw; } }

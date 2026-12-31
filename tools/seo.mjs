@@ -163,6 +163,8 @@ const page = s => {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/service.css">
+    <link rel="stylesheet" href="../assets/assistant.css">
+    <script src="../assets/assistant.js" defer></script>
 </head>
 <body>
     <header class="top">
@@ -249,5 +251,6 @@ write('_redirects', `${base !== NETLIFY ? `# الرابط القديم بيحو�
 ${NETLIFY}/* ${base}/:splat 301!
 ` : ''}# ملفات الشغل ما بتنفتح للزوار
 /tools/* /404.html 404!
+/netlify/* /404.html 404!
 `);
 console.log(`تمام: ${base} · ${services.length + 2} صفحات`);
