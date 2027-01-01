@@ -110,7 +110,7 @@ html[data-theme="light"] .mess:not(.miss):not(.book) { background: #fff; }
 .pg .pr-kh a, .pg .pr .pr-w, .pg .pr .pr-w:hover { color: var(--acc); }
 
 /* المشاريع والفيديوهات */
-.pg .pj p, .pg .vd-t > p, .pg .vd figcaption { color: var(--txt); }
+.pg .pj p, .pg .vd-t p, .pg .vd figcaption { color: var(--txt); }
 .pg .pj img, .pg .vd video { border-color: var(--ln); }
 .pg .pj-a:not(:hover), .pg .pj-more { color: var(--acc2); border-color: var(--btn); }
 
@@ -144,8 +144,8 @@ html[data-theme="light"] .mess:not(.miss):not(.book) { background: #fff; }
 .sv .top > span { display: flex; align-items: center; gap: 18px; }
 .sv .logo { color: var(--ink); }
 .sv .logo b, .sv .end h2 { color: var(--big); }
-.sv a:not(.btn):not(.logo) { color: var(--acc); }
-.sv a:not(.btn):hover { color: var(--ink); }
+.sv a:not(.btn):not(.logo):not(.yk-a *) { color: var(--acc); }
+.sv a:not(.btn):not(.yk-a *):hover { color: var(--ink); }
 .sv .hero nav, .sv .lead, .sv section p, .sv section li, .sv td, .sv .gal figcaption, .sv footer { color: var(--txt); }
 .sv .price :is(p, li) { color: #14110A; }
 .sv thead th { color: var(--acc2); }

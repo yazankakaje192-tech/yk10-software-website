@@ -111,7 +111,7 @@ write('index.html', index);
 const EN_ATTR = {
   'لوحة التحكم بتطبيق عيادات Denta Line': 'Denta Line clinic app dashboard', 'موقع زيد الخير الطيان': 'Zaid Al-Khair Altayan website',
   'موقع ثانوية الفرقان الشرعية': 'Al-Furqan school website', 'موقع محمد حمزة علاوي': 'Mohamed Hamza Allawi website',
-  'موقع المهندس محمد برنجكجي': 'Eng. Mohamed Barnjakji website', 'لوحة التحكم بمنصة المدرّس': 'Teacher platform dashboard',
+  'موقع المهندس محمد برنجكجي': 'Eng. Mohamed Barnjakji website', 'لوحة التحكم بمنصة المدرّس': 'Teacher platform dashboard', 'شاشات متجر ضيافتي': 'Diyafati store screens',
 };
 let [head, ...rest] = index.replace(BLOCK, () => homeHead('en')).split('<body');
 let body = '<body' + rest.join('<body');
@@ -240,7 +240,7 @@ ${META.en.desc}
 ## الخدمات والأسعار
 
 ${services.map(s => `- [${s.name}](${base}/${s.slug}/): ${s.offers.map(o => `${o.label}: ${money(o)}${o.extra ? ' ' + o.extra : ''}`).join('، ')}. ${s.lead}`).join('\n')}
-- فيديو إعلاني بالذكاء الاصطناعي: حسب الطلب. ${tr.ar.pr10_d}
+- فيديو إعلاني بالذكاء الاصطناعي: حسب الطلب. ${tr.ar.pr10_d} نماذج: ${base}/#videos
 
 المواقع والبوتات والبرامج فيها جولتين تعديل، ودعم فني مجاني 30 يوم بعد التسليم. الدومين مو محسوب بسعرها. المتاجر الخاصة إلها متابعة بـ $50 بالسنة، بتبلّش بعد أول سنة، وفيها دومين .sy أو .com والصيانة.
 

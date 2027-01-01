@@ -139,14 +139,14 @@ html[dir="ltr"] .st-bar i { transform-origin: left; }
 .prod div { flex: 1; border-radius: 1.4cqw; background: #EBE2CB; display: flex; align-items: center; justify-content: center; font-size: 8cqw; color: #8A6D17; margin-bottom: 1cqw; }
 .prod b { font-weight: 800; font-size: 2.8cqw; color: #5A4A14; white-space: nowrap; }
 
-/* الفوضى */
+/* الفوضى. الأماكن --bx و--by، مو --mx: هداك محجوز للضو بملف motion.css */
 .mess {
     position: absolute; left: 50%; top: 42%; max-width: 46cqw; opacity: 0; font-size: 3.3cqw; padding: 1.8cqw 3cqw;
     background: #E9E6DE; color: #1B1A16; border-radius: 2.4cqw; box-shadow: 0 1.4cqw 3cqw rgba(0, 0, 0, .5); white-space: nowrap;
-    transform: translate(-50%, -50%) translate(calc(var(--mx) * 1.7cqw), calc(var(--my) * 1.7cqw)) rotate(0deg) scale(.9);
+    transform: translate(-50%, -50%) translate(calc(var(--bx) * 1.7cqw), calc(var(--by) * 1.7cqw)) rotate(0deg) scale(.9);
     transition: transform .8s cubic-bezier(.22, .8, .2, 1), opacity .4s; transition-delay: calc(var(--i) * 55ms);
 }
-.st.ge2 .mess { opacity: 1; transform: translate(-50%, -50%) translate(calc(var(--mx) * 1cqw), calc(var(--my) * 1cqw)) rotate(var(--r)); }
+.st.ge2 .mess { opacity: 1; transform: translate(-50%, -50%) translate(calc(var(--bx) * 1cqw), calc(var(--by) * 1cqw)) rotate(var(--r)); }
 .st.ge3 .mess { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(.15); transition-delay: calc(var(--i) * 25ms); }
 .mess.miss { background: #7E2620; color: #fff; }
 .mess.book {
@@ -406,18 +406,18 @@ html[lang="en"] .st-h { font-size: clamp(1.8rem, 3.6vw, 3.1rem); line-height: 1.
 
 /* ---------- فيديوهات الذكاء الاصطناعي ---------- */
 .pr a.pr-w { display: inline-block; }
-.vd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-.vd h2 { font-size: clamp(1.9rem, 3.8vw, 3.1rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
-.vd-t > p { font-size: 1.12rem; line-height: 1.95; color: #CFCABD; margin: 14px 0 22px; max-width: 30em; text-wrap: pretty; }
-.vd ul { display: grid; gap: 10px; font-weight: 500; margin-bottom: 30px; }
+.vd { display: grid; gap: 44px; }
+.vd-t { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; }
+.vd h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.vd-t p { font-size: 1.08rem; line-height: 1.9; color: #CFCABD; margin-top: 12px; max-width: 32em; text-wrap: pretty; }
+.vd ul { display: grid; gap: 8px; font-weight: 500; margin-bottom: 22px; }
 .vd li { position: relative; line-height: 1.75; padding-inline-start: 26px; }
 .vd li::before { content: ""; position: absolute; inset-inline-start: 0; top: .82em; width: 12px; height: 3px; border-radius: 2px; background: #D4AF37; }
 .vd .pr-b { display: inline-block; margin: 0; }
-.vd-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.vd-g figure:nth-child(2) { margin-top: 48px; }
+.vd-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
 .vd video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 1px solid #2E2A1F; background: #111; }
-.vd figcaption { margin-top: 10px; color: #B9B4A6; font-size: .95rem; line-height: 1.7; }
-@media (max-width: 900px) { .vd { grid-template-columns: minmax(0, 1fr); gap: 36px; } .vd-g { gap: 12px; } .vd-g figure:nth-child(2) { margin-top: 0; } }
+.vd figcaption { margin-top: 10px; color: #B9B4A6; font-size: .92rem; line-height: 1.7; text-wrap: balance; }
+@media (max-width: 900px) { .vd { gap: 32px; } .vd-t { grid-template-columns: minmax(0, 1fr); } .vd-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } }
 
 /* ---------- صور المشاريع كاملة ---------- */
 .pj > img { cursor: zoom-in; }
@@ -449,3 +449,5 @@ button.pj-a { background: none; font: inherit; font-weight: 700; cursor: pointer
 .pg .st.ge8 .st-skip { border-color: #14110A; background: transparent; color: #14110A; }
 #floating-wa { width: 56px; height: 56px; }
 @media (max-width: 700px) { .st-bar { display: none; } #floating-wa { left: 14px; bottom: 14px; } }
+/* عدد المشاريع فردي: الأخير بياخد السطر كله، صورته جنب كلامه */
+@media (min-width: 901px) { .pj:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; } }

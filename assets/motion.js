@@ -1,4 +1,6 @@
 // الحركات (التنسيق بملف assets/motion.css). بدون أي مكتبة خارجية
+// فيديوهات الإعلانات: لما يشتغل واحد بيوقف الباقي
+document.addEventListener('play', e => document.querySelectorAll('.vd video').forEach(v => { if (v !== e.target) v.pause(); }), true);
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => [...document.querySelectorAll(s)];
