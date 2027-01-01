@@ -56,8 +56,6 @@ html[data-theme="light"] .th-b .moon { display: block; }
 .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex: none; }
 .ic.absolute { display: flex; }
 .ic svg { width: 1em; height: 1em; display: block; }
-.pg .intro dd { direction: ltr; text-align: start; }
-html[dir="rtl"] .pg .intro dd { text-align: right; }
 .pg #navbar { padding-block: 0; }
 .pg .glass-card { background: var(--head); border-color: var(--ln); }
 .pg #mobile-menu { background: var(--bg); }
@@ -154,3 +152,21 @@ html[data-theme="light"] .mess:not(.miss):not(.book) { background: #fff; }
 .sv th, .sv td { border-color: var(--ln); }
 .sv .gal img { background: var(--card); box-shadow: 0 0 0 1px var(--ln); }
 .sv .try, .sv .try:hover { color: var(--acc); }
+
+/* ---------- شاشة التحميل الزجاجية ----------
+   الحركة كلها CSS: بتطلع لفوق بعد 0.8 ثانية وبتخلص عند 1.2 حتى لو تعطّل الجافاسكربت.
+   وإذا الصفحة جهزت أبكر، theme.js بيحط .ld-go فبتطلع أسرع */
+.ld { display: none; }
+.ld-on .ld { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; background: color-mix(in srgb, var(--bg) 52%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); animation: ld-up .4s cubic-bezier(.6, 0, .3, 1) .8s forwards; }
+.ld-on.ld-go .ld { animation: ld-up2 .4s cubic-bezier(.6, 0, .3, 1) forwards; }
+.ld-c { display: grid; justify-items: center; gap: 16px; width: min(300px, 78vw); padding: 34px 28px 28px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--ink) 13%, transparent), color-mix(in srgb, var(--ink) 4%, transparent)); box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+.ld-c b { font-size: 3.2rem; font-weight: 800; line-height: 1.2; color: var(--big); animation: ld-glow .8s ease-in-out infinite alternate; }
+.ld-c i { width: 100%; height: 4px; border-radius: 4px; background: var(--bar); overflow: hidden; }
+.ld-c i::after { content: ""; display: block; height: 100%; border-radius: inherit; background: #D4AF37; transform-origin: 100% 50%; animation: ld-bar .8s cubic-bezier(.3, .7, .3, 1) both; }
+html[dir="ltr"] .ld-c i::after { transform-origin: 0 50%; }
+.ld-c span { font-weight: 600; color: var(--ink); }
+@keyframes ld-up { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes ld-up2 { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes ld-glow { to { text-shadow: 0 0 26px rgba(212, 175, 55, .75); } }
+@keyframes ld-bar { from { transform: scaleX(.06); } }
+@media (prefers-reduced-motion: reduce) { .ld-on .ld, .ld-on.ld-go .ld { animation-name: ld-fade; } .ld-c b { animation: none; } @keyframes ld-fade { to { opacity: 0; visibility: hidden; } } }

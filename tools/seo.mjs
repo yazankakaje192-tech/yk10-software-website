@@ -23,6 +23,11 @@ const must = (ok, msg) => { if (!ok) { console.error('خطأ: ' + msg); process.
 
 let index = read('index.html');
 
+// ---------- رسائل واتساب ----------
+const MSG = new Function('window', read('assets/whatsapp.js') + ';return window.YK_MSG')({});
+const wa = (key, lang = 'ar') => { must(MSG[lang][key], 'ناقص رسالة واتساب: ' + key); return `https://wa.me/${PHONE}?text=${encodeURIComponent(MSG[lang][key])}`; };
+const waLinks = (html, lang) => html.replace(/<a [^>]*data-wa="([a-z]+)"[^>]*>/g, (t, key) => t.replace(/ href="[^"]*"/, () => ` href="${wa(key, lang)}"`));
+
 // ---------- الدومين ----------
 let base = index.match(/<link rel="canonical" href="(https:\/\/[^/"]+)\/"/)?.[1];
 must(base, 'ما لقيت رابط الموقع بـ index.html');
@@ -52,7 +57,7 @@ const offerLd = o => ({
 const org = lang => ({
   '@type': 'Organization', '@id': base + '/#org', name: 'YK10 Software', alternateName: ['YK10', 'YK10 سوفتوير'],
   url: base + '/', logo: base + '/assets/yk10-logo.png', description: META[lang].desc,
-  areaServed: { '@type': 'Country', name: lang === 'ar' ? 'سوريا' : 'Syria' },
+  areaServed: [{ '@type': 'City', name: lang === 'ar' ? 'دمشق' : 'Damascus' }, { '@type': 'Country', name: lang === 'ar' ? 'سوريا' : 'Syria' }],
   brand: { '@type': 'Brand', name: lang === 'ar' ? 'خانك' : 'Khanak', url: 'https://khanaksy.com/' },
   sameAs: ['https://www.instagram.com/yk10_softwer/', 'https://www.facebook.com/profile.php?id=61588726841257'],
   contactPoint: { '@type': 'ContactPoint', telephone: '+' + PHONE, email: EMAIL, contactType: 'customer service', availableLanguage: ['ar', 'en'] },
@@ -60,8 +65,8 @@ const org = lang => ({
 
 // ---------- الرئيسية: عربي وإنكليزي ----------
 const META = {
-  ar: { path: '/', locale: 'ar_SY', desc: 'تصميم مواقع ومتاجر إلكترونية، بوتات تلغرام، مساعد ذكي على واتساب، وبرامج كمبيوتر في سوريا. أسعار واضحة: صفحة تعريفية $75 ومتجر من $100.' },
-  en: { path: '/en/', locale: 'en_US', desc: 'Websites, online stores, Telegram bots, WhatsApp assistants, and desktop software in Syria. Clear prices: landing page $75, online store from $100.' },
+  ar: { path: '/', locale: 'ar_SY', desc: 'تصميم مواقع ومتاجر إلكترونية في دمشق وكل سوريا، مع بوتات تلغرام ومساعد ذكي على واتساب وبرامج كمبيوتر. صفحة تعريفية $90، ومتجر من $120.' },
+  en: { path: '/en/', locale: 'en_US', desc: 'Websites, online stores, Telegram bots, WhatsApp assistants, and desktop software in Damascus and across Syria. Landing page $90, store from $120.' },
 };
 const social = (title, desc, url, locale) => `<meta property="og:type" content="website">
     <meta property="og:url" content="${url}">
@@ -98,7 +103,7 @@ const texts = (html, d) => html.replace(TEXT, (all, tag, attrs, key) => {
   return `<${tag}${attrs}>${/data-i18n-html/.test(attrs) ? d[key] : esc(d[key])}</${tag}>`;
 });
 const js = index.lastIndexOf('<script>');
-index = texts(index.slice(0, js), tr.ar).replace(/<[^>]*data-i18n-placeholder="([^"]+)"[^>]*>/g, (m, key) => m.replace(/\splaceholder="[^"]*"/, ` placeholder="${esc(tr.ar[key])}"`)) + index.slice(js);
+index = waLinks(texts(index.slice(0, js), tr.ar), 'ar').replace(/<[^>]*data-i18n-placeholder="([^"]+)"[^>]*>/g, (m, key) => m.replace(/\splaceholder="[^"]*"/, ` placeholder="${esc(tr.ar[key])}"`)) + index.slice(js);
 write('index.html', index);
 
 // النسخة الإنكليزية: نفس الصفحة، والنص الإنكليزي مكتوب فيها جاهز
@@ -111,7 +116,7 @@ let [head, ...rest] = index.replace(BLOCK, () => homeHead('en')).split('<body');
 let body = '<body' + rest.join('<body');
 const cut = body.lastIndexOf('<script>');
 let script = body.slice(cut); body = body.slice(0, cut);
-body = texts(body.replace(/<h3><a href="[a-z-]+\/" (data-i18n="[^"]+")>([^<]*)<\/a><\/h3>/g, '<h3 $1>$2</h3>'), tr.en)
+body = waLinks(texts(body.replace(/<h3><a href="[a-z-]+\/" (data-i18n="[^"]+")>([^<]*)<\/a><\/h3>/g, '<h3 $1>$2</h3>'), tr.en), 'en')
   .replace(/<[^>]*data-i18n-(placeholder|aria)="([^"]+)"[^>]*>/g, (t, kind, key) =>
     t.replace(kind === 'aria' ? /aria-label="[^"]*"/ : /\splaceholder="[^"]*"/, kind === 'aria' ? `aria-label="${esc(tr.en[key])}"` : ` placeholder="${esc(tr.en[key])}"`))
   .replace(/(alt)="([^"]*)"/g, (t, a, v) => EN_ATTR[v] ? `alt="${EN_ATTR[v]}"` : t)
@@ -125,7 +130,6 @@ const en = (head.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr
 write('en/index.html', en);
 
 // ---------- صفحات الخدمات ----------
-const wa = msg => `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 const money = o => o.price ? `$${o.price}` : o.from ? `من $${o.from}` : o.text || 'حسب الطلب';
 const section = s => `
         <section${s.imgs ? ' class="work"' : ''}>
@@ -181,10 +185,10 @@ const page = s => {
                 <nav aria-label="مسار الصفحة"><a href="../">الرئيسية</a> / <span>${ar(s.name)}</span></nav>
                 <h1>${ar(s.h1)}</h1>
                 <p class="lead">${ar(s.lead)}</p>
-                <a class="btn" href="${wa(s.msg)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>${s.wyko ? '\n                <button type="button" class="try" data-wyko hidden>جرّب وايكو، مساعد موقعنا</button>' : ''}
+                <a class="btn" href="${wa(s.wa)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>${s.wyko ? '\n                <button type="button" class="try" data-wyko hidden>جرّب وايكو، مساعد موقعنا</button>' : ''}
             </div>
             <div class="price${s.offers.length > 3 ? ' many' : ''}">
-                ${s.offers.map(o => `<div class="of"><span>${ar(o.label)}</span><b>${ar(money(o))}</b>${o.extra ? `<small>${ar(o.extra)}</small>` : ''}</div>`).join('\n                ')}
+                ${s.offers.map(o => `<div class="of"><span>${ar(o.label)}</span><b>${o.was ? `<s>${ar('$' + o.was)}</s> ` : ''}${ar(money(o))}</b>${o.extra ? `<small>${ar(o.extra)}</small>` : ''}</div>`).join('\n                ')}
                 <ul>${s.includes.map(x => `<li>${ar(x)}</li>`).join('')}</ul>
             </div>
         </div>
@@ -198,7 +202,7 @@ ${s.sections.map(section).join('\n')}
         <section class="end">
             <h2>شو قصتك إنت؟</h2>
             <p>احكيلنا المشكلة، والباقي علينا.</p>
-            <a class="btn" href="${wa(s.msg)}" target="_blank" rel="noopener">احكيلنا عالواتساب</a>
+            <a class="btn" href="${wa(s.wa)}" target="_blank" rel="noopener">احكيلنا عالواتساب</a>
         </section>
     </main>
     <footer>
@@ -237,7 +241,7 @@ ${META.en.desc}
 ${services.map(s => `- [${s.name}](${base}/${s.slug}/): ${s.offers.map(o => `${o.label}: ${money(o)}${o.extra ? ' ' + o.extra : ''}`).join('، ')}. ${s.lead}`).join('\n')}
 - فيديو إعلاني بالذكاء الاصطناعي: حسب الطلب. ${tr.ar.pr10_d}
 
-المواقع والبوتات والبرامج فيها جولتين تعديل. الدومين مو محسوب بسعرها.
+المواقع والبوتات والبرامج فيها جولتين تعديل، ودعم فني مجاني 30 يوم بعد التسليم. الدومين مو محسوب بسعرها.
 
 ## منصة خانك
 

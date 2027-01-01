@@ -10,6 +10,22 @@
   const start = () => set(saved() || (system.matches ? 'light' : 'dark'));
   start();
   document.addEventListener('DOMContentLoaded', start);
+
+  // شاشة التحميل: أول فتحة بالجلسة بس. إذا الصفحة والخط جهزوا أبكر من 0.8 ثانية، بتطلع أسرع
+  let seen = true;
+  try { seen = sessionStorage.getItem('yk-seen'); sessionStorage.setItem('yk-seen', '1'); } catch { /* التخزين مسكّر */ }
+  if (!seen) {
+    root.classList.add('ld-on');
+    document.addEventListener('DOMContentLoaded', () => {
+      const ld = document.querySelector('.ld');
+      if (!ld) return;
+      ld.addEventListener('animationend', e => { if (e.target === ld) { ld.remove(); root.classList.remove('ld-on', 'ld-go'); } });
+      document.fonts.ready.then(() => {
+        const shown = ld.getAnimations()[0]?.currentTime ?? 0;
+        setTimeout(() => { if ((ld.getAnimations()[0]?.currentTime ?? 999) < 780) root.classList.add('ld-go'); }, Math.max(0, 450 - shown));
+      });
+    });
+  }
   system.addEventListener('change', start);
   addEventListener('storage', e => { if (e.key === 'yk-theme') start(); });
   document.addEventListener('click', e => {

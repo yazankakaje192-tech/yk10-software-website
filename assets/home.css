@@ -399,7 +399,6 @@ html[lang="en"] .st-h { font-size: clamp(1.8rem, 3.6vw, 3.1rem); line-height: 1.
     .pj-g:not(.all) .pj:nth-child(n+4) { display: none; }
     .pj-more { display: block; width: 100%; margin-top: 36px; padding: 13px; border-radius: 12px; border: 1.5px solid #D4AF37; background: none; color: #F3E5AB; font: inherit; font-weight: 700; cursor: pointer; }
 }
-@media (max-width: 600px) { body:has(.yk-a) #floating-wa { display: none; } }
 @media (max-width: 700px) {
     main > section.py-24 { padding-top: 56px; padding-bottom: 56px; }
     main > section .mb-16 { margin-bottom: 32px; }
@@ -436,3 +435,17 @@ button.pj-a { background: none; font: inherit; font-weight: 700; cursor: pointer
 .sh-b img { display: block; width: 100%; height: auto; background: #16140E; }
 .sh-b img + img { margin-top: 12px; }
 @media (max-width: 700px) { .sh { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; } .sh-t { padding: 6px 16px; } }
+
+/* ---------- القصة أهدى: بدون أرقام بتنافس الأسعار ---------- */
+.br { display: block; width: 62%; height: 1.5cqw; border-radius: 1cqw; background: #CDBF97; margin: 1cqw 0 .6cqw; }
+.bills .br { width: 15cqw; margin: 0; background: #4A4330; }
+.bills div { font-weight: 500; }
+.sum { background: #2B2514; color: #CFC6AC; font-weight: 600; }
+.sum b { font-size: 4.4cqw; color: #F3E5AB; }
+.st-foot { height: 52px; gap: 24px; }
+.st-skip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 22px; border-radius: 13px; border: 2px solid #D4AF37; background: var(--bg); font-size: 1.05rem; font-weight: 800; transition: background .2s, color .2s; }
+.pg .st-skip { color: var(--ink); }
+.pg .st-skip:hover { background: #D4AF37; color: #14110A; }
+.pg .st.ge8 .st-skip { border-color: #14110A; background: transparent; color: #14110A; }
+#floating-wa { width: 56px; height: 56px; }
+@media (max-width: 700px) { .st-bar { display: none; } #floating-wa { left: 14px; bottom: 14px; } }

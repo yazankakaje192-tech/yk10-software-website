@@ -5,9 +5,17 @@
 :root { --tile: #0E0C08; --tile-g: rgba(212, 175, 55, .16); }
 html[data-theme="light"] { --tile: #FFFDF6; --tile-g: rgba(212, 175, 55, .28); }
 
-.bx-g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 52px 24px; margin-top: 56px; }
-.bx { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; }
-.bx.lg { grid-column: span 3; }
+.pr-g { font-size: 1.35rem; font-weight: 800; line-height: 1.6; color: var(--ink); margin: 76px 0 20px; }
+.mb-16 + .pr-g { margin-top: 0; }
+.bx-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.bx-x { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.bx-x .bx-v { height: 200px; }
+.bx-x .bx-s { --k: .74; }
+.bx-x .bx-h { display: block; margin-top: 14px; }
+.bx-x .bx-h .pr-c { text-align: start; font-size: 1.1rem; }
+.pr .bx-x h3 { font-size: 1.1rem; }
+.bx-x .bx-d p { font-size: .97rem; }
+.bx { display: flex; flex-direction: column; min-width: 0; }
 .bx-v { position: relative; height: 270px; overflow: hidden; border-radius: 20px; border: 1px solid var(--ln); background: radial-gradient(75% 90% at 50% 110%, var(--tile-g), transparent 70%), var(--tile); }
 .bx-s { --w: 360px; position: absolute; top: 0; left: 50%; width: var(--w); height: 270px; margin-left: calc(var(--w) / -2); transform: scale(var(--k, 1)); transform-origin: 50% 0; }
 .bx.lg .bx-s { --w: 500px; }
@@ -16,7 +24,43 @@ html[data-theme="light"] { --tile: #FFFDF6; --tile-g: rgba(212, 175, 55, .28); }
 .pr .bx h3 { font-size: 1.22rem; }
 .bx-d { margin: 6px 0 16px; }
 .bx-d p { color: var(--txt); line-height: 1.8; text-wrap: pretty; }
-.pg .bx .pr-b { align-self: flex-start; margin: auto 0 0; padding: 10px 22px; }
+.pg .bx .pr-b { align-self: flex-start; margin: auto 0 0; }
+.pr-b[data-wa] { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; }
+.pr-b[data-wa] .ic { font-size: 1.15em; }
+.bx-d .bx-n { margin-top: 8px; padding-inline-start: 14px; border-inline-start: 3px solid #D4AF37; color: var(--ink); font-size: .98rem; }
+
+/* خانك: متجر صغير وعليه إشعار طلب */
+.v-kn { position: absolute; inset: 34px 58px auto; height: 270px; border-radius: 16px; background: #FFFDF6; color: #14110A; box-shadow: 0 18px 44px rgba(0, 0, 0, .3); overflow: hidden; }
+.v-kn header { display: flex; align-items: center; gap: 7px; padding: 9px 15px; background: #EBE2CB; font-size: 13.5px; font-weight: 600; }
+.v-kn header i { width: 9px; height: 9px; border-radius: 50%; background: #C2B48B; }
+.v-kn header span { margin-inline-start: 8px; }
+.v-kn > b { display: block; margin: 14px 16px 12px; padding: 13px 18px; border-radius: 11px; background: #14110A; color: #F3E5AB; font-size: 18px; font-weight: 800; }
+.v-kn > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 16px; }
+.v-kn > div span { height: 92px; border-radius: 11px; background: #F1E9D6; color: #8A6D17; display: grid; place-items: center; font-size: 34px; }
+.v-kt { position: absolute; bottom: 20px; inset-inline-start: 24px; display: flex; align-items: center; gap: 10px; padding: 11px 17px; border-radius: 13px; background: #D4AF37; color: #14110A; font-size: 15px; font-weight: 800; box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+.v-kt .ic { font-size: 19px; }
+
+/* السعر المشطوب والشارة */
+.pr-n s, .price s { font-size: .55em; font-weight: 600; opacity: .62; text-decoration-thickness: 2px; }
+.pr-of { margin: -12px 0 16px; font-weight: 700; font-size: .95rem; line-height: 1.7; color: var(--acc); }
+.pr-tiers { overflow: visible; }
+.pr-t:first-child { border-start-start-radius: 21px; border-end-start-radius: 21px; }
+.pr-t.full { border-start-end-radius: 21px; border-end-end-radius: 21px; box-shadow: 0 0 0 4px #D4AF37, 0 0 0 6px #14110A; position: relative; }
+html:not([data-theme="light"]) .pr-t.full { box-shadow: 0 0 0 4px #D4AF37, 0 0 0 6px #F3E5AB; }
+.pr-best { position: absolute; z-index: 4; top: -20px; inset-inline-start: 50%; transform: translateX(50%); padding: 5px 20px; border-radius: 10px; background: #14110A; color: #F3E5AB; border: 2px solid #D4AF37; font-weight: 800; font-size: .98rem; line-height: 1.6; white-space: nowrap; }
+html[dir="ltr"] .pr-best { transform: translateX(-50%); }
+.pr-t .pr-b { width: 100%; }
+
+/* خانك ولا متجر خاص */
+.cmp { margin-top: 44px; }
+.cmp table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cmp caption { text-align: start; font-size: 1.35rem; font-weight: 800; line-height: 1.6; color: var(--ink); padding-bottom: 10px; }
+.cmp :is(th, td) { padding: 14px 16px; text-align: start; border-bottom: 1px solid var(--ln); line-height: 1.7; }
+.cmp thead th { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+.cmp thead th:nth-child(2) { color: var(--big); }
+.cmp tbody th { font-weight: 600; color: var(--txt); padding-inline-start: 0; }
+.cmp td { font-weight: 600; color: var(--ink); }
+.cmp :is(tr > :first-child) { width: 24%; }
 
 /* واتساب: الزبون بيسأل، المساعد بيكتب، وبعدين بيرد */
 .v-chat { position: absolute; inset: 30px 70px auto; height: 300px; border-radius: 22px; background: #0E1512; border: 1px solid #26332D; box-shadow: 0 18px 44px rgba(0, 0, 0, .3); color: #EDEBE4; font-size: 14.5px; font-weight: 500; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding: 0 14px; overflow: hidden; }
@@ -118,20 +162,35 @@ html[data-theme="light"] { --tile: #FFFDF6; --tile-g: rgba(212, 175, 55, .28); }
     .vi.bx:hover .v-fr.r { transform: translate(156px, 22px) rotate(10deg) scale(.92); }
     .vi.bx:hover .v-fr.m { transform: translateY(-8px); }
 }
-@media (max-width: 1100px) { .bx-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bx, .bx.lg { grid-column: span 1; } .bx.wa, .bx.iv { grid-column: 1 / -1; } .bx.lg:not(.wa, .iv) .bx-s { --k: .84; } }
+@media (max-width: 1100px) and (min-width: 701px) { .bx-g .bx-s { --k: .84; } .bx-g .bx-v { height: 228px; } }
+@media (max-width: 1023px) {
+    /* الخدمات الإضافية: شريط بينسحب */
+    .bx-x { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; margin-inline: -24px; padding: 4px 24px 14px; scrollbar-width: thin; scrollbar-color: var(--acc) transparent; }
+    .bx-x .bx { flex: 0 0 min(270px, 76vw); scroll-snap-align: start; }
+    .bx-x .bx.reveal { opacity: 1; transform: none; }
+    .pr-t, .pr-t.full { border-radius: 0; }
+    .pr-t:first-child { border-radius: 21px 21px 0 0; }
+    .pr-t.full { border-radius: 0 0 21px 21px; }
+}
+@media (max-width: 1023px) and (min-width: 701px) { .pr-tiers { grid-template-columns: 1fr; } .tv { display: none; } }
 @media (max-width: 700px) {
-    .bx-g { gap: 34px 14px; margin-top: 36px; }
-    .bx.lg.tg { grid-column: span 1; }
-    .bx.vi { grid-column: 1 / -1; }
-    .bx-v { height: 124px; border-radius: 14px; }
-    .bx-s, .bx.lg:not(.wa, .iv) .bx-s { --k: .46; }
-    .bx.tg .bx-s { --w: 360px; } .bx.tg .v-tg { inset-inline: 12px; } .bx.tg .v-tg.back { inset-inline: 34px; }
-    .bx:is(.wa, .iv, .vi) .bx-v { height: 184px; }
-    .bx:is(.wa, .iv) .bx-s, .bx.lg.vi .bx-s { --k: .68; }
-    .bx:not(.wa, .iv, .vi) .bx-h { display: block; margin-top: 12px; }
-    .bx:not(.wa, .iv, .vi) .bx-d { display: none; }
-    .bx-h .pr-c { text-align: start; font-size: 1.08rem; }
-    .bx:not(.wa, .iv, .vi) .bx-h { margin-bottom: 12px; }
-    .pr .bx h3 { font-size: 1.05rem; }
-    .pg .bx .pr-b { align-self: stretch; padding: 10px 8px; font-size: .95rem; }
+    .pr-g { margin: 52px 0 16px; font-size: 1.25rem; }
+    .tv { display: none; }
+    .bx-g { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .bx-g .bx-v { height: 184px; border-radius: 14px; }
+    .bx-g .bx-s { --k: .68; }
+    .bx-g.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .bx-g.two .bx-v { height: 124px; }
+    .bx-g.two .bx-s { --k: .46; --w: 360px; }
+    .bx-g.two .v-tg { inset-inline: 12px; } .bx-g.two .v-tg.back { inset-inline: 34px; }
+    .bx-g.two .bx-h { display: block; margin: 12px 0; }
+    .bx-g.two .bx-d { display: none; }
+    .bx-g.two .pr-c { text-align: start; font-size: 1.08rem; }
+    .pr .bx-g.two h3 { font-size: 1.05rem; }
+    .pg .bx .pr-b { align-self: stretch; }
+    .bx-g.two .pr-b { padding-inline: 8px; font-size: .95rem; }
+    .bx-g.two .pr-b .ic { display: none; }
+    .pr-t.full { padding-top: 40px; }
+    .cmp :is(th, td) { padding: 12px 8px; font-size: .95rem; }
+    .cmp thead th { font-size: 1.05rem; }
 }

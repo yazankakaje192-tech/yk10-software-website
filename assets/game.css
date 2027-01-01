@@ -1,0 +1,25 @@
+/* صفحة 404: اللعبة */
+.nf { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; max-width: 1000px; margin: 0 auto; padding: 20px 24px 36px; }
+.nf-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(24px, 6vh, 64px); }
+.nf-top a { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.nf-top b { font-size: 1.7rem; font-weight: 800; color: var(--big); }
+.nf h1 { font-size: clamp(1.75rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.nf h1 span { color: var(--big); }
+.nf-d { margin: 10px 0 26px; max-width: 36em; font-size: 1.1rem; line-height: 1.9; color: var(--txt); text-wrap: pretty; }
+.gm { position: relative; border: 1px solid var(--ln); border-radius: 20px; overflow: hidden; background: var(--bg2); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.gm canvas { display: block; width: 100%; height: clamp(210px, 38vw, 320px); cursor: pointer; }
+.gm canvas:focus-visible { outline: 3px solid var(--acc); outline-offset: -4px; border-radius: 20px; }
+.gm-s { position: absolute; top: 14px; inset-inline: 18px; display: flex; justify-content: space-between; font-weight: 700; color: var(--ink); pointer-events: none; }
+.gm-s b { font-weight: 800; font-size: 1.25rem; color: var(--acc); }
+.gm-o { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; background: color-mix(in srgb, var(--bg2) 72%, transparent); }
+.gm-o[hidden] { display: none; }
+.gm-o p { font-size: 1.15rem; font-weight: 700; line-height: 1.7; color: var(--ink); }
+.nf .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 10px 26px; border-radius: 13px; border: 2px solid #D4AF37; background: #D4AF37; color: #14110A; font: inherit; font-weight: 800; cursor: pointer; transition: background .2s, color .2s; }
+.nf .go:hover { background: #F3E5AB; }
+.nf .go.alt { background: none; color: var(--ink); }
+.nf .go.alt:hover { background: #D4AF37; color: #14110A; }
+.nf .go:focus-visible, .nf a:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
+.nf .go svg { width: 21px; height: 21px; }
+.gm-h { margin: 12px 2px 26px; color: var(--txt); font-size: .98rem; line-height: 1.8; }
+.nf-a { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 600px) { .gm canvas { height: 250px; } .gm:has(.gm-o:not([hidden])) .gm-s { visibility: hidden; } .gm-o p { font-size: 1.08rem; } .nf-a .go { flex: 1 1 100%; } }
