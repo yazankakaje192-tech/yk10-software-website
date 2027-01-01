@@ -131,6 +131,9 @@ html[dir="rtl"] .yk-q { border-radius: 50% 50% 6px 50%; }
 .yk-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .yk-a .yk-opts button { padding: 10px 16px; min-height: 44px; border-radius: 13px; border: 1.5px solid #D4AF37; color: #F3E5AB; font-weight: 700; transition: background .2s, color .2s; animation: yk-up .4s var(--out) backwards; animation-delay: calc(.35s + var(--i) * 70ms); }
 .yk-a .yk-opts button:hover { background: #D4AF37; color: #14110A; }
+.yk-doms { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.yk-doms a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 6px 14px; border-radius: 11px; background: #D4AF37; color: #14110A; font-weight: 800; text-decoration: none; }
+.yk-doms a:hover { background: #F3E5AB; }
 .yk-a .yk-wa { display: block; width: fit-content; margin: 12px 0 4px; padding: 9px 18px; border-radius: 11px; background: #25D366; color: #06210F; font-weight: 800; text-decoration: none; }
 .yk-wa:hover { background: #4BE384; }
 .yk-wait { display: flex; gap: 6px; padding: 17px 18px; }

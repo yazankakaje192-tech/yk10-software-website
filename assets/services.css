@@ -194,3 +194,35 @@ html[dir="ltr"] .pr-best { transform: translateX(-50%); }
     .cmp :is(th, td) { padding: 12px 8px; font-size: .95rem; }
     .cmp thead th { font-size: 1.05rem; }
 }
+
+/* بنر خانك للمحلات والمطاعم */
+.khb { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding: 20px 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--ln); }
+.khb p { color: var(--txt); line-height: 1.8; text-wrap: pretty; }
+.khb b { color: var(--ink); font-weight: 800; }
+.khb a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 1.5px solid var(--btn); color: var(--acc2); font-weight: 700; }
+.khb a:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+
+/* طرق الدفع */
+.pay > p { color: var(--txt); line-height: 1.8; }
+.pay dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin: 22px 0 18px; }
+.pay dl div { padding-top: 14px; border-top: 2px solid var(--btn); }
+.pay dt { color: var(--ink); font-weight: 800; line-height: 1.6; }
+.pay dd { margin: 4px 0 0; color: var(--txt); line-height: 1.8; text-wrap: pretty; }
+
+/* شريط الثقة تحت التعريف */
+.tru { max-width: 1240px; margin: 0 auto; padding: 0 24px 56px; }
+.tru h2 { color: var(--ink); font-size: 1.15rem; font-weight: 800; line-height: 1.6; margin-bottom: 18px; }
+.tru ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; list-style: none; margin: 0; padding: 24px 0 0; border-top: 1px solid var(--ln); }
+.tru b { display: block; color: var(--acc); font-weight: 800; line-height: 1.6; }
+.tru span { color: var(--txt); font-size: .95rem; line-height: 1.7; }
+
+@media (max-width: 900px) {
+    .pay dl, .tru ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
+    .tru { padding-bottom: 44px; }
+}
+@media (max-width: 640px) {
+    .khb { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 420px) {
+    .pay dl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}

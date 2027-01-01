@@ -50,6 +50,7 @@ const API = {
   '/api/chat': (await import('../netlify/functions/chat.mjs')).default,
   '/api/lead': (await import('../netlify/functions/lead.mjs')).default,
 };
+API['/api/domain'] = API['/api/book'] = API['/api/lead'];
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4179;
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.txt': 'text/plain', '.xml': 'application/xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };

@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { services } from './services.mjs';
+import { searchBox, sections as domainSections } from './domain.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NETLIFY = 'https://yk10-software.netlify.app';
@@ -18,7 +19,7 @@ const read = f => readFileSync(join(ROOT, f), 'utf8');
 const write = (f, s) => { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // اتجاه الدولار والدومين جوّا النص العربي
-const ar = s => esc(s).replace(/\$(?=\d)/g, '\u200e$').replace(/(?<![\w.])\.(sy|com)\b/g, '\u2066.$1\u2069');
+const ar = s => esc(s).replace(/\$(?=\d)/g, '\u200e$').replace(/(?<![\w.])\.(com\.sy|sy|com)\b/g, '\u2066.$1\u2069');
 const must = (ok, msg) => { if (!ok) { console.error('خطأ: ' + msg); process.exit(1); } };
 
 let index = read('index.html');
@@ -170,7 +171,7 @@ const page = s => {
     <script src="../assets/theme.js"></script>
     <link rel="preload" href="../assets/fonts/alexandria-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/service.css">
-    <link rel="stylesheet" href="../assets/theme.css">
+    <link rel="stylesheet" href="../assets/theme.css">${s.domain ? '\n    <link rel="stylesheet" href="../assets/domain.css">\n    <script src="../assets/domain.js" defer></script>' : ''}
     <link rel="stylesheet" href="../assets/assistant.css">
     <script src="../assets/assistant.js" defer></script>
 </head>
@@ -185,14 +186,14 @@ const page = s => {
                 <nav aria-label="مسار الصفحة"><a href="../">الرئيسية</a> / <span>${ar(s.name)}</span></nav>
                 <h1>${ar(s.h1)}</h1>
                 <p class="lead">${ar(s.lead)}</p>
-                <a class="btn" href="${wa(s.wa)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>${s.wyko ? '\n                <button type="button" class="try" data-wyko hidden>جرّب وايكو، مساعد موقعنا</button>' : ''}
+                ${s.domain ? searchBox : `<a class="btn" href="${wa(s.wa)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>`}${s.wyko ? '\n                <button type="button" class="try" data-wyko hidden>جرّب وايكو، مساعد موقعنا</button>' : ''}
             </div>
             <div class="price${s.offers.length > 3 ? ' many' : ''}">
                 ${s.offers.map(o => `<div class="of"><span>${ar(o.label)}</span><b>${o.was ? `<s>${ar('$' + o.was)}</s> ` : ''}${ar(money(o))}</b>${o.extra ? `<small>${ar(o.extra)}</small>` : ''}</div>`).join('\n                ')}
                 <ul>${s.includes.map(x => `<li>${ar(x)}</li>`).join('')}</ul>
             </div>
         </div>
-${s.sections.map(section).join('\n')}
+${s.domain ? domainSections(ar) : ''}${s.sections.map(section).join('\n')}
 
         <section class="faq">
             <h2>أسئلة بتنسأل كتير</h2>
@@ -241,7 +242,7 @@ ${META.en.desc}
 ${services.map(s => `- [${s.name}](${base}/${s.slug}/): ${s.offers.map(o => `${o.label}: ${money(o)}${o.extra ? ' ' + o.extra : ''}`).join('، ')}. ${s.lead}`).join('\n')}
 - فيديو إعلاني بالذكاء الاصطناعي: حسب الطلب. ${tr.ar.pr10_d}
 
-المواقع والبوتات والبرامج فيها جولتين تعديل، ودعم فني مجاني 30 يوم بعد التسليم. الدومين مو محسوب بسعرها.
+المواقع والبوتات والبرامج فيها جولتين تعديل، ودعم فني مجاني 30 يوم بعد التسليم. الدومين مو محسوب بسعرها. المتاجر الخاصة إلها متابعة بـ $50 بالسنة، بتبلّش بعد أول سنة، وفيها دومين .sy أو .com والصيانة.
 
 ## منصة خانك
 

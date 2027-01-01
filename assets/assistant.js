@@ -7,13 +7,13 @@
     ar: {
       card: [['اسأل وايكو', 'بيعرف شغلنا وأسعارنا'], ['مرحبا! أنا وايكو 👋', 'اسألني أي شي']],
       tips: { prices: 'محتار بالباقة؟ خليني أرشّحلك الأنسب لميزانيتك!', khanak: 'جرّب خانك 7 أيام مجاناً.. ولا بدك متجر خاص؟', bots: 'الواتس عندك فوضى؟ شوف كيف البوت بيلمّ الطلبات لحاله!' },
-      tone: ['مختصر', 'بالتفصيل'], toneL: ['طريقة الرد: مختصر وسريع. اكبس لتصير شرح بالتفصيل', 'طريقة الرد: شرح بالتفصيل. اكبس لتصير مختصر وسريع'],
+      book: 'احجز', tone: ['مختصر', 'بالتفصيل'], toneL: ['طريقة الرد: مختصر وسريع. اكبس لتصير شرح بالتفصيل', 'طريقة الرد: شرح بالتفصيل. اكبس لتصير مختصر وسريع'],
       quiz: 'احزر شو بيناسب محلي؟ 🎯',
       quiz1: ['يلا نحزر، سؤالين بس. شو نوع شغلك؟', ['محل ألبسة', 'مطعم أو كافيه', 'عيادة أو صالون', 'خدمات أو شغل حر']],
       quiz2: ['تمام. وكم طلب بيجيك باليوم تقريباً؟', ['لسا عم ببلّش', 'أقل من 10', 'من 10 لـ 50', 'أكتر من 50']],
       role: 'مساعد YK10 الذكي', close: 'سكّر المحادثة', hide: 'صغّر المساعد', open: 'افتح المحادثة مع وايكو، المساعد الذكي',
-      hi: 'أهلين، أنا وايكو.', sub: 'احكيلي عن شغلك، وبدلّك شو بيناسبك وقديش بيكلّف.',
-      q: ['بدي موقع لشغلي', 'بدي بوت يرد عني', 'كم الأسعار؟', 'متجر خاص ولا خانك؟'], direct: 'أو احكي معنا عالواتساب',
+      hi: 'أهلين، أنا وايكو.', sub: 'شركة أو عيادة أو مكتب؟ ولا محل أو مطعم؟ احكيلي، وبدلّك شو بيناسبك وقديش بيكلّف.',
+      q: ['بدي نظام أو موقع لشركتي', 'عندي محل وبدي متجر إلكتروني', 'شو طرق الدفع عندكم؟', 'بدي مساعد ذكي متلك على واتساب'], direct: 'أو احكي معنا عالواتساب',
       ph: 'اكتب سؤالك...', send: 'ابعت', note: 'ذكاء اصطناعي وممكن يغلط. المحادثة بتوصل لفريقنا، فلا تكتب معلومات خاصة.', human: 'احكي مع إنسان', fresh: 'محادثة جديدة',
       wa: 'كمّل عالواتساب', waMsg: 'مرحبا، كنت عم احكي مع وايكو بالموقع.', thinking: 'وايكو عم يفكّر',
       busy: 'في ضغط عليي هلق. جرّب بعد دقيقة، أو احكي معنا عالواتساب.', off: 'ما قدرت جاوبك هلق. احكي معنا عالواتساب ومنرد عليك.',
@@ -22,13 +22,13 @@
     en: {
       card: [['Ask Wyko', 'Knows our work and prices'], ["Hi! I'm Wyko 👋", 'Ask me anything']],
       tips: { prices: "Not sure which package? I'll find the one that fits your budget!", khanak: 'Try Khanak free for 7 days, or want a store of your own?', bots: 'WhatsApp a mess? See how a bot collects the orders for you!' },
-      tone: ['Short', 'Detailed'], toneL: ['Reply style: short and quick. Press for detailed answers', 'Reply style: detailed. Press for short answers'],
+      book: 'Book', tone: ['Short', 'Detailed'], toneL: ['Reply style: short and quick. Press for detailed answers', 'Reply style: detailed. Press for short answers'],
       quiz: 'Guess what suits my shop 🎯',
       quiz1: ["Let's guess, just two questions. What kind of work do you do?", ['Clothes shop', 'Restaurant or café', 'Clinic or salon', 'Services or freelance']],
       quiz2: ['Got it. Roughly how many orders do you get a day?', ['Just starting', 'Fewer than 10', '10 to 50', 'More than 50']],
       role: 'YK10 AI assistant', close: 'Close chat', hide: 'Minimise assistant', open: 'Open a chat with Wyko, the AI assistant',
-      hi: "Hi, I'm Wyko.", sub: "Tell me about your business and I'll point you to what fits and what it costs.",
-      q: ['I need a website', 'I want a bot that replies for me', 'What are the prices?', 'Custom store or Khanak?'], direct: 'Or message us on WhatsApp',
+      hi: "Hi, I'm Wyko.", sub: "A company, clinic, or office? Or a shop or restaurant? Tell me, and I'll point you to what fits and what it costs.",
+      q: ['I need a system or site for my company', 'I have a shop and want an online store', 'How can I pay?', 'I want an assistant like you on WhatsApp'], direct: 'Or message us on WhatsApp',
       ph: 'Type your question...', send: 'Send', note: "AI, and it can make mistakes. Our team sees this chat, so don't share private details.", human: 'Talk to a person', fresh: 'New chat',
       wa: 'Continue on WhatsApp', waMsg: 'Hi, I was chatting with Wyko on your website.', thinking: 'Wyko is thinking',
       busy: "I'm busy right now. Try again in a minute, or message us on WhatsApp.", off: "I couldn't answer just now. Message us on WhatsApp and we'll reply.",
@@ -169,6 +169,7 @@
     const box = el('div', 'yk-msg ' + (m.role === 'user' ? 'me' : 'bot'));
     const ms = fill(box, m.text, animate && m.role !== 'user');
     if (m.wa) box.append(el('a', 'yk-wa', { textContent: T.wa, href: waLink(m.wa), target: '_blank', rel: 'noopener' }));
+    if (m.domains) { const d = el('div', 'yk-doms'); m.domains.forEach(n => { const a = el('a', '', { href: `/syrian-domain/?d=${encodeURIComponent(n)}#book`, textContent: `${T.book} ` }); a.append(el('bdi', '', { textContent: n })); d.append(a); }); box.append(d); }
     log.append(box);
     if (m.opts) log.append(choices(m.opts));
     return { box, ms };
@@ -234,7 +235,7 @@
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ lang, id: chatId, tone: full ? 'full' : 'short', quiz: step === 2, messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
       });
-      if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}) }; ok = Boolean(d.text); count(); }
+      if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}), ...(d.opts ? { opts: d.opts } : {}), ...(d.domains ? { domains: d.domains } : {}) }; ok = Boolean(d.text); count(); }
       else { const e = await r.json().catch(() => ({})); reply = { role: 'model', text: e.error === 'daily' ? T.limit : r.status === 429 ? T.busy : T.off }; }
     } catch { /* النت مقطوع أو السيرفر ما رد */ }
     if (!ok) reply = { role: 'model', text: reply?.text || T.off, wa: `${T.waMsg}\n${text}` };
@@ -317,7 +318,8 @@
   // عالموبايل، أو إذا الزبون صغّره: دائرة صغيرة ونقطة، بدون فقاعات
   let small = false; try { small = Boolean(sessionStorage.getItem('yk-small')); if (sessionStorage.getItem('yk-met')) root.classList.add('met'); } catch { /* عادي */ }
   const phone = matchMedia('(max-width: 600px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const mini = () => root.classList.toggle('mini', small || phone.matches);
+  const busyPage = Boolean(document.querySelector('.ds')); // صفحة الدومين: دائرة صغيرة، لحتى ما يغطي نتيجة البحث
+  const mini = () => root.classList.toggle('mini', small || phone.matches || busyPage);
   phone.addEventListener('change', mini); mini();
 
   // ---------- نص البطاقة: بيتبدّل بالبداية، وبيعطي تلميح مرة وحدة لكل قسم ----------
