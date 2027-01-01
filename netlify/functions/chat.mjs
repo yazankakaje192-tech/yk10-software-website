@@ -1,5 +1,6 @@
 // ردود «وايكو». المفتاح بينحط بـNetlify بس (GEMINI_API_KEY)، وما بينكتب بأي ملف هون.
 import { services } from '../../tools/services.mjs';
+import { notify } from '../telegram.mjs';
 
 const MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGES = 11, MAX_CHARS = 600, MAX_REPLY = 2500;
@@ -43,26 +44,30 @@ const SYSTEM = `إنت «وايكو»، المساعد الذكي بموقع YK1
 تصميم الشعار والهوية والبوستات والمطبوعات ما عندك عدد تعديلاته ولا سعر التعديل. إذا انسألت، قول إنك ما بتعرف وحوّله عالواتساب، ولا تقول جولتين.
 الصفحات والبوتات البسيطة عادةً كم يوم، والبرامج من أسبوع لكم أسبوع. المدة الأكيدة بعد ما نعرف الطلب.
 خانك، ورابطها دايماً [خانك](https://khanaksy.com/): منصة متاجر جاهزة من YK10. الزبون بيفتح متجره لحاله، من $8 بالشهر، وتجربة 7 أيام ببلاش. إدارة الطلبات والمخزون والزباين بباقة احترافي بـ $15 بالشهر. الطلبات بتوصل على تلغرام وواتساب، والدفع عند الاستلام أو شام كاش.
+فيديو إعلاني بالذكاء الاصطناعي: شخصية بتحكي عن شغل الزبون، أو موشن من صور منتجاته. طولي وجاهز للريلز. السعر حسب الطلب. غير هيك ما بتعرف عنه شي.
+إذا بده يشوف أعمالنا أو مواقع عملناها: [أعمالنا](/#completed-projects)، فيها صور كاملة. لا تعطي روابط مواقع الزباين.
 التواصل: واتساب +963 992 481 591.
 
 ${facts}`;
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
-export default async req => {
+async function answer(req, seen) {
   if (req.method !== 'POST') return json(405, { error: 'method' });
   const origin = req.headers.get('origin');
   // بس موقعنا بيقدر يستخدم المساعد
   if (origin && origin.replace(/^https?:\/\//, '') !== new URL(req.url).host) return json(403, { error: 'origin' });
 
-  let messages;
-  try { ({ messages } = await req.json()); } catch { return json(400, { error: 'json' }); }
+  let messages, id;
+  try { ({ messages, id } = await req.json()); } catch { return json(400, { error: 'json' }); }
   const valid = Array.isArray(messages) && messages.length > 0 && messages.length <= MAX_MESSAGES
     && messages.every(m => (m?.role === 'user' || m?.role === 'model') && typeof m.text === 'string' && m.text.trim() && m.text.length <= (m.role === 'user' ? MAX_CHARS : MAX_REPLY))
     && messages.at(-1).role === 'user';
   if (!valid) return json(400, { error: 'messages' });
   // المحادثة لازم تبلّش من الزبون
   const turns = messages.slice(messages.findIndex(m => m.role === 'user'));
+
+  Object.assign(seen, { q: turns.at(-1).text, first: turns.length === 1, id: /^[a-z0-9]{4}$/.test(id) ? id : '' });
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) { console.error('GEMINI_API_KEY ناقص بإعدادات Netlify'); return json(503, { error: 'no_key' }); }
@@ -72,17 +77,24 @@ export default async req => {
   const system = foreign ? `${SYSTEM}\n\nIMPORTANT: the customer's last message is not in Arabic. Write your whole reply, link names, and the [[WA: ...]] line in the customer's language.` : SYSTEM;
 
   let r;
+  // جوجل أوقات بيكون عليه ضغط (503) وبيرجع بعد ثانية، فمنجرّب لحد 3 مرات
+  const ask = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: turns.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
+      generationConfig: { maxOutputTokens: 2000, thinkingConfig: { thinkingLevel: 'low' } },
+    }),
+    signal: AbortSignal.timeout(20000),
+  });
   try {
-    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: turns.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
-        generationConfig: { maxOutputTokens: 2000, thinkingConfig: { thinkingLevel: 'low' } },
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
+    r = await ask();
+    for (const ms of [500, 1200]) {
+      if (r.status < 500) break;
+      await new Promise(ok => setTimeout(ok, ms));
+      r = await ask();
+    }
   } catch (e) { console.error('Gemini:', e.name); return json(504, { error: 'timeout' }); }
   if (!r.ok) {
     const e = await r.json().catch(() => ({}));
@@ -100,6 +112,23 @@ export default async req => {
   text = text.replace(/\[\[WA:[\s\S]*?(\]\]|$)/g, '').replace(/\*\*|__|^#+\s*/gm, '').trim().slice(0, MAX_REPLY);
   if (!text && !wa) { console.error('Gemini: رد فاضي', data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason); return json(502, { error: 'empty' }); }
   return json(200, { text: text || 'تمام، كمّل معنا عالواتساب.', ...(wa ? { wa } : {}) });
+}
+
+// كل سؤال وجوابه بيوصلوا على تلغرام، والزبون ما بيستنى لتنبعت الرسالة
+export default async (req, context) => {
+  const seen = {};
+  const res = await answer(req, seen);
+  if (seen.q) {
+    const d = await res.clone().json();
+    const job = notify([
+      `${seen.first ? '💬 محادثة جديدة مع وايكو' : '↩️ تكملة'}${seen.id ? ` #w_${seen.id}` : ''}`,
+      `الزبون: ${seen.q}`,
+      d.text ? `وايكو: ${d.text}` : '⚠️ وايكو ما قدر يجاوب، وطلعله زر الواتساب.',
+      ...(d.wa && d.text ? ['(طلعله زر الواتساب)'] : []),
+    ].join('\n\n'), !seen.first);
+    if (context?.waitUntil) context.waitUntil(job); else await job;
+  }
+  return res;
 };
 
 export const config = {

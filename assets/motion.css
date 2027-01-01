@@ -1,0 +1,78 @@
+/* =====================================================
+   الحركات. كلها بتوقف لحالها إذا جهاز الزائر طالب «تقليل الحركة»
+   ===================================================== */
+@property --mx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+@property --my { syntax: '<percentage>'; inherits: true; initial-value: 55%; }
+
+/* خلفية نقط بالبداية، وبتضوي ذهبي وين ما راح الماوس */
+.st-dots { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px) 0 0 / 26px 26px; -webkit-mask-image: linear-gradient(transparent 8%, #000 35%, #000 70%, transparent); mask-image: linear-gradient(transparent 8%, #000 35%, #000 70%, transparent); }
+.st-dots::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #D4AF37 1.7px, transparent 2.1px) 0 0 / 26px 26px; -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent); mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent); }
+:root { --dot: rgba(255, 255, 255, .085); }
+html[data-theme="light"] { --dot: rgba(92, 70, 16, .17); }
+
+/* إطار ذهبي بيلحق الماوس حول البطاقات */
+.glow { position: relative; }
+.glow::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--mx) var(--my), #E9C95A, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (hover: hover) { .glow:hover::after { opacity: 1; } }
+.full.glow::after { background: radial-gradient(260px circle at var(--mx) var(--my), #14110A, transparent 70%); }
+
+/* تبديل الفاتح والداكن: دائرة بتنفرش من الزر */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* العناوين بتطلع كلمة كلمة */
+    .wd { display: inline-block; transition: opacity .6s ease, transform .7s cubic-bezier(.22, .8, .2, 1), filter .6s ease; transition-delay: calc(var(--i) * 75ms); }
+    .split:not(.in) .wd, .st-t:not(.now) .wd { opacity: 0; transform: translateY(.55em); filter: blur(7px); }
+    .st-t:not(.now) .wd { transition-delay: 0s; transition-duration: .25s; }
+
+    /* لمعة على الأزرار الأساسية */
+    .shine { position: relative; overflow: hidden; }
+    .shine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .5) 50%, transparent 60%); transform: translateX(-100%); animation: shine 5s ease-in-out infinite; pointer-events: none; }
+    .st-go.shine::before { background: linear-gradient(105deg, transparent 40%, rgba(243, 229, 171, .28) 50%, transparent 60%); }
+
+    .js .bx:not(.active) :is(.v-chat p, .v-tg, .v-bars i, .v-type, .v-tld li, .v-tm i) { animation: none; opacity: 0; }
+    .bx.active .v-chat p { animation: pop .45s cubic-bezier(.22, .8, .2, 1) both .5s; }
+    .bx.active .v-chat .ty { animation-delay: 1.3s; }
+    .bx.active .v-chat .ty > span:last-child { animation: show .3s both 2.9s; }
+    .bx.active .v-chat .d { animation: typing 1.7s both 1.3s; }
+    .bx.active .v-chat .d b { animation: dot .8s infinite alternate; }
+    .v-chat .d b:nth-child(2) { animation-delay: .18s !important; } .v-chat .d b:nth-child(3) { animation-delay: .36s !important; }
+    .bx.active .v-chat p:nth-of-type(3) { animation-delay: 4s; }
+    .bx.active .v-chat p:nth-of-type(4) { animation-delay: 4.9s; }
+    .bx.active .v-tg:not(.back) { animation: drop .8s cubic-bezier(.2, 1.2, .3, 1) both .45s; }
+    .bx.active .v-tg.back { animation: drop-b .6s ease both .25s; }
+    .bx.active .v-tg footer span:first-child { animation: press .5s ease 1.9s; }
+    .bx.active .v-bars i { animation: grow .8s cubic-bezier(.22, .8, .2, 1) both calc(.35s + var(--i) * .09s); }
+    .bx.active .v-type { animation: type 1.5s steps(15) both .5s, caret .9s steps(1) infinite; }
+    .bx.active .v-tld li { animation: pop .45s cubic-bezier(.22, .8, .2, 1) both 2.1s; }
+    .bx.active .v-tld li:nth-child(2) { animation-delay: 2.25s; } .bx.active .v-tld li:nth-child(3) { animation-delay: 2.4s; }
+    .bx.active .v-tm i { animation: time 7s linear infinite; }
+    .bx.active .v-fr.m > .ic { animation: float 3.2s ease-in-out infinite alternate; }
+
+    @supports (animation-timeline: view()) {
+        /* لوحة خانك بتوقف 3D مع النزول */
+        .kh-v { perspective: 1100px; }
+        .kh-box { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+        /* صور المشاريع بتكبر شوي شوي */
+        .pj > img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+        /* خط الخطوات بيتعبّى ذهبي */
+        .why ol li:not(:last-child) { --fill: 0; }
+        .pg .why ol li:not(:last-child)::after { background: linear-gradient(#D4AF37, #D4AF37) top / 100% 0% no-repeat var(--ln); animation: fill linear both; animation-timeline: view(); animation-range: cover 30% cover 55%; }
+    }
+}
+@keyframes shine { 0%, 62% { transform: translateX(-100%); } 88%, 100% { transform: translateX(100%); } }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+@keyframes show { from { opacity: 0; } }
+@keyframes typing { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dot { to { transform: translateY(-4px); opacity: .5; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-70px) scale(.95); } }
+@keyframes drop-b { from { opacity: 0; transform: translateY(-30px); } }
+@keyframes press { 40% { transform: scale(.92); background: #7CCBF3; } }
+@keyframes grow { from { opacity: 1; transform: scaleY(.04); } }
+@keyframes type { from { max-width: 0; } to { max-width: 290px; } }
+@keyframes caret { 50% { border-color: transparent; } }
+@keyframes time { from { transform: scaleX(0); } }
+@keyframes float { to { transform: translateY(-7px) rotate(4deg); } }
+@keyframes stand { from { transform: rotateX(26deg) scale(.9); } }
+@keyframes rise { from { opacity: .35; transform: translateY(46px) scale(.94); } }
+@keyframes fill { to { background-size: 100% 100%; } }

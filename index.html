@@ -157,15 +157,10 @@
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
-    <!-- خط Alexandria -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&display=swap" rel="stylesheet">
-
-    <!-- أيقونات FontAwesome (بتتحمّل بالخلفية لحتى ما توقّف فتح الصفحة) -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <!-- الوضع الفاتح والداكن (قبل الألوان، لحتى ما ترمش الصفحة) والخط -->
+    <script src="assets/theme.js"></script>
+    <link rel="preload" href="assets/fonts/alexandria-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/alexandria-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Tailwind CSS مبني مسبقاً (ملف ثابت بدل CDN وقت التشغيل) -->
     <link rel="stylesheet" href="assets/tailwind.css">
@@ -295,8 +290,30 @@
         }
 
     </style>
+    <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="assets/services.css">
+    <link rel="stylesheet" href="assets/motion.css">
+    <script src="assets/motion.js" defer></script>
 </head>
-<body class="antialiased">
+<body class="antialiased pg">
+    <!-- أيقونات الموقع (مرسومة هون، بدون أي مصدر خارجي) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g></symbol>
+        <symbol id="i-envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="M3.2 6.8 12 13l8.8-6.2"/></g></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"/></g></symbol>
+        <symbol id="i-arrow-up-right-from-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5.5"/></g></symbol>
+        <symbol id="i-bag-shopping" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5 3 6.5V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.500l-3-4zM3 6.500h18M16 10.500a4 4 0 0 1-8 0"/></g></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.500V12l3.500 2"/></g></symbol>
+        <symbol id="i-shirt" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20.380 3.460 16 2a4 4 0 0 1-8 0L3.620 3.460a2 2 0 0 0-1.340 2.230l.580 3.470a1 1 0 0 0 .990.840H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.150a1 1 0 0 0 .990-.840l.580-3.470a2 2 0 0 0-1.340-2.230z"/></g></symbol>
+        <symbol id="i-vest" viewBox="0 0 24 24"><g fill="currentColor"><path d="M8.2 2.5 5 4.6v5L4 12v9.5h7.4V9.2zM15.8 2.5 19 4.6v5l1 2.4v9.5h-7.4V9.2z"/></g></symbol>
+        <symbol id="i-vest-patches" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M8.2 2.5 5 4.6v5L4 12v9.5h7.4V9.2zM15.8 2.5 19 4.6v5l1 2.4v9.5h-7.4V9.2zM6 14h3.200v3.200H6zM14.800 12.500H18v3.200h-3.200z"/></g></symbol>
+        <symbol id="i-mitten" viewBox="0 0 24 24"><g fill="currentColor"><path d="M6.200 8A4.400 4.400 0 0 1 15 8v3.200l1.400-1.600a2.100 2.100 0 0 1 3.200 2.700L15.400 17H7.400zM7 18.500h8.600V22H7z"/></g></symbol>
+        <symbol id="i-spray-can-sparkles" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M9.800 2h4.400v3.400H9.800zM8 6.800h8a3.400 3.400 0 0 1 3.400 3.400V19a3 3 0 0 1-3 3H7.600a3 3 0 0 1-3-3v-8.800A3.400 3.400 0 0 1 8 6.800zM8 12.500v5h8v-5z"/></g></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.700-4.700A9 9 0 1 1 8 19.500z"/><path fill="currentColor" stroke="none" d="M9.200 7.400c.350-.300.850-.250 1.050.150l.800 1.650c.130.280.080.580-.130.800l-.700.780c.700 1.400 1.800 2.500 3.200 3.200l.780-.700c.220-.210.520-.260.800-.130l1.650.800c.400.200.450.700.150 1.050-.800.900-1.900 1.300-3 1-3-.800-5.100-2.900-5.700-5.600-.200-1.100.200-2.200 1.100-3z"/></g></symbol>
+        <symbol id="i-telegram" viewBox="0 0 24 24"><g fill="currentColor"><path d="M21.600 3.200 2.900 10.500c-.900.350-.850 1.300.050 1.570l4.600 1.430 1.800 5.600c.250.750 1 .850 1.500.300l2.500-2.500 4.700 3.450c.700.500 1.450.200 1.650-.650l3.100-14.900c.200-1-.450-1.650-1.200-1.400zM9.300 13.300l8.300-5.600-6.500 6.900-.300 3z"/></g></symbol>
+        <symbol id="i-facebook-f" viewBox="0 0 24 24"><g fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></g></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.300"/><path d="M17.400 6.600h.010"/></g></symbol>
+    </defs></svg>
 
     <!-- شريط التنقل -->
     <header class="fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
@@ -319,18 +336,23 @@
 
                 <!-- زر تبديل اللغة -->
                 <a href="en/" hreflang="en" id="lang-toggle-desktop" class="lang-toggle-btn border border-gray-700 hover:border-gold text-light hover:text-gold transition-colors px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5">
-                    <i class="fas fa-globe text-xs"></i>
+                    <i class="ic text-xs" aria-hidden="true"><svg><use href="#i-globe"/></svg></i>
                     <span class="lang-toggle-label">EN</span>
                 </a>
+
+                <button type="button" class="th-b" data-theme-toggle aria-label="الوضع الفاتح" data-i18n-aria="aria_theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
 
                 <!-- زر طلب الخدمة -->
                 <a href="#contact" class="bg-gold hover:bg-gold-dark text-dark px-6 py-2 rounded-full font-bold transition-all hover:scale-105 shadow-[0_0_15px_rgba(212,175,55,0.3)]" data-i18n="nav_cta">اطلب خدمتك</a>
             </nav>
 
             <!-- زر القائمة للجوال -->
-            <button class="lg:hidden text-white text-2xl focus:outline-none" id="menu-btn" aria-label="فتح القائمة" data-i18n-aria="aria_menu_btn" aria-expanded="false" aria-controls="mobile-menu">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
+            <div class="hd-m">
+                <button type="button" class="th-b" data-theme-toggle aria-label="الوضع الفاتح" data-i18n-aria="aria_theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
+                <button class="lg:hidden text-white text-2xl focus:outline-none" id="menu-btn" aria-label="فتح القائمة" data-i18n-aria="aria_menu_btn" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -342,7 +364,7 @@
         <a href="#why-us" class="text-light hover:text-gold border-b border-gray-800 pb-2 mobile-link" data-i18n="nav_why">من نحن</a>
         <a href="#faq" class="text-light hover:text-gold border-b border-gray-800 pb-2 mobile-link" data-i18n="nav_faq">الأسئلة الشائعة</a>
         <a href="en/" hreflang="en" id="lang-toggle-mobile" class="lang-toggle-btn mobile-link text-light hover:text-gold border-b border-gray-800 pb-2 flex items-center gap-2 w-full">
-            <i class="fas fa-globe"></i>
+            <i class="ic" aria-hidden="true"><svg><use href="#i-globe"/></svg></i>
             <span class="lang-toggle-label">EN</span>
         </a>
         <a href="#contact" class="bg-gold text-center text-dark px-6 py-3 rounded-xl font-bold mt-4 mobile-link" data-i18n="nav_cta">اطلب خدمتك</a>
@@ -395,7 +417,7 @@
                     <div class="st-t end" data-t="8">
                         <h2 class="st-h"><span data-i18n="s8_l1">هي كانت قصة محل.</span><span data-i18n="s8_l2">شو قصتك إنت؟</span></h2>
                         <p class="st-p" data-i18n="s8_p">احكيلنا المشكلة، والباقي علينا.</p>
-                        <a class="st-go" id="story-wa" href="https://wa.me/963992481591" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span data-i18n="s8_btn">احكيلنا عالواتساب</span></a>
+                        <a class="st-go" id="story-wa" href="https://wa.me/963992481591" target="_blank" rel="noopener noreferrer"><i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i><span data-i18n="s8_btn">احكيلنا عالواتساب</span></a>
                     </div>
                     </div>
 
@@ -404,9 +426,9 @@
                         <div class="w w1">
                             <div class="w1-name" data-i18n="a_name">مشروعك</div>
                             <div class="site">
-                                <div class="site-top"><span data-i18n="a_shop">محل الألبسة</span><i class="fas fa-bag-shopping"></i></div>
-                                <div class="site-hero"><span data-i18n="a_new">وصلت الشتوية</span><i class="fas fa-mitten"></i></div>
-                                <div class="site-grid"><div class="prod"><div><i class="fas fa-vest-patches"></i></div><span data-i18n="a_jacket">جاكيت</span><b data-i18n="a_340">340,000 ل.س</b></div><div class="prod"><div><i class="fas fa-vest"></i></div><span data-i18n="a_vest">كنزة</span><b data-i18n="a_120">120,000 ل.س</b></div><div class="prod"><div><i class="fas fa-shirt"></i></div><span data-i18n="a_shirt">قميص</span><b data-i18n="a_90">90,000 ل.س</b></div></div>
+                                <div class="site-top"><span data-i18n="a_shop">محل الألبسة</span><i class="ic" aria-hidden="true"><svg><use href="#i-bag-shopping"/></svg></i></div>
+                                <div class="site-hero"><span data-i18n="a_new">وصلت الشتوية</span><i class="ic" aria-hidden="true"><svg><use href="#i-mitten"/></svg></i></div>
+                                <div class="site-grid"><div class="prod"><div><i class="ic" aria-hidden="true"><svg><use href="#i-vest-patches"/></svg></i></div><span data-i18n="a_jacket">جاكيت</span><b data-i18n="a_340">340,000 ل.س</b></div><div class="prod"><div><i class="ic" aria-hidden="true"><svg><use href="#i-vest"/></svg></i></div><span data-i18n="a_vest">كنزة</span><b data-i18n="a_120">120,000 ل.س</b></div><div class="prod"><div><i class="ic" aria-hidden="true"><svg><use href="#i-shirt"/></svg></i></div><span data-i18n="a_shirt">قميص</span><b data-i18n="a_90">90,000 ل.س</b></div></div>
                             </div>
                         </div>
                         <div class="mess book" style="--i:0;--mx:4;--my:6;--r:-5deg"><span data-i18n="a_b1">أبو سامر: جاكيت</span><span><s data-i18n="a_b2">سارة: قميصين</s></span><span data-i18n="a_b3">دفعت ولا لسا؟</span></div>
@@ -417,7 +439,7 @@
                         <div class="mess miss" style="--i:5;--mx:20;--my:25;--r:4deg" data-i18n="a_m5">3 مكالمات فائتة</div>
                         <div class="mess" style="--i:6;--mx:-29;--my:-3;--r:9deg" data-i18n="a_m6">ليش ما عم ترد؟</div>
                         <div class="w w2">
-                            <div class="w2-top"><i class="fab fa-whatsapp"></i><span data-i18n="a_shop">محل الألبسة</span></div>
+                            <div class="w2-top"><i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i><span data-i18n="a_shop">محل الألبسة</span></div>
                             <div class="chat"><time dir="ltr">3:12 AM</time><p class="in" style="--i:0" data-i18n="a_c1">في منه قياس لارج؟</p><p class="out" style="--i:1" data-i18n="a_c2">أهلين! إي موجود، بتحب نثبّتلك الطلب؟</p><p class="in" style="--i:2" data-i18n="a_c3">إي، ثبّته</p><p class="out" style="--i:3" data-i18n="a_c4">تم، رقم طلبك 215</p></div>
                         </div>
                         <div class="w w4">
@@ -430,7 +452,7 @@
                             </div>
                         </div>
                         <div class="w w3">
-                            <div class="w3-top"><i class="fab fa-telegram"></i><span data-i18n="a_t1">بوت المحل</span><time dir="ltr">3:13 AM</time></div>
+                            <div class="w3-top"><i class="ic" aria-hidden="true"><svg><use href="#i-telegram"/></svg></i><span data-i18n="a_t1">بوت المحل</span><time dir="ltr">3:13 AM</time></div>
                             <div class="w3-body"><b data-i18n="a_t2">طلب جديد رقم 215</b><span data-i18n="a_t3">جاكيت، قياس لارج</span><br><span data-i18n="a_340">340,000 ل.س</span></div>
                             <div class="w3-btns"><span data-i18n="a_t4">قبول الطلب</span><span data-i18n="a_t5">راسل الزبون</span></div>
                         </div>
@@ -448,8 +470,8 @@
             <div class="intro-in">
                 <p data-i18n="hero_desc" data-i18n-html>في <strong class="text-white">YK10 Software</strong> منصمم مواقع ومتاجر إلكترونية وبوتات وبرامج لأصحاب المشاريع في سوريا، لتنظّم شغلك وتوفّر وقتك وتخدم زباينك أحسن.</p>
                 <dl>
-                    <div><dt data-i18n="stats_services_label">مجالات خدمة</dt><dd data-i18n="stats_services_num">9</dd></div>
-                    <div><dt data-i18n="stats_support_label">دعم فني بعد التسليم</dt><dd><i class="fas fa-headset"></i></dd></div>
+                    <div><dt data-i18n="stats_services_label">مجالات خدمة</dt><dd data-i18n="stats_services_num">10</dd></div>
+                    <div><dt data-i18n="stats_support_label">دعم فني بعد التسليم</dt><dd data-i18n="stats_support_num">24/24</dd></div>
                 </dl>
             </div>
         </section>
@@ -467,18 +489,21 @@
                 <!-- أسعار ثابتة -->
                 <div class="pr-tiers reveal">
                     <div class="pr-t">
+                        <div class="tv t1" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
                         <h3><a href="landing-page/" data-i18n="pr1_t">صفحة تعريفية</a></h3>
                         <div class="pr-n">$75</div>
                         <ul><li data-i18n="pr1_1">صفحة وحدة بتعرّف الناس عليك وعلى شغلك</li><li data-i18n="pr1_2">زر واتساب وروابط حساباتك</li><li data-i18n="pr1_3">بتزبط عالموبايل والكمبيوتر</li></ul>
                         <a href="#contact" class="pr-b" data-service="صفحة تعريفية (‎$75)" data-i18n="service_cta">اطلب الخدمة</a>
                     </div>
                     <div class="pr-t">
+                        <div class="tv t2" aria-hidden="true"><span><i class="ic"><svg><use href="#i-vest-patches"/></svg></i></span><span><i class="ic"><svg><use href="#i-shirt"/></svg></i></span><span><i class="ic"><svg><use href="#i-spray-can-sparkles"/></svg></i></span><em><i class="ic"><svg><use href="#i-bag-shopping"/></svg></i><b>2</b></em></div>
                         <h3><a href="online-store/" data-i18n="pr2_t">متجر إلكتروني</a></h3>
                         <div class="pr-n">$100</div>
                         <ul><li data-i18n="pr2_1">منتجاتك بصورها وأسعارها</li><li data-i18n="pr2_2">سلّة، والطلب بيوصلك عالواتساب</li><li data-i18n="pr2_3">بيزبط عالموبايل والكمبيوتر</li></ul>
                         <a href="#contact" class="pr-b" data-service="متجر إلكتروني (‎$100)" data-i18n="service_cta">اطلب الخدمة</a>
                     </div>
                     <div class="pr-t full">
+                        <div class="tv t3" aria-hidden="true"><span><i></i><b data-i18n="kh_n">جديد</b></span><span><i></i><b data-i18n="kh_p">قيد التجهيز</b></span><span><i></i><b data-i18n="kh_dn">تم التسليم</b></span></div>
                         <h3><a href="online-store/" data-i18n="pr3_t">متجر مع إدارة طلبات وعملاء</a></h3>
                         <div class="pr-n">$200</div>
                         <ul><li data-i18n="pr3_1">كل شي بالمتجر الإلكتروني</li><li data-i18n="pr3_2">لوحة تحكم بتشوف فيها كل طلب وحالته</li><li data-i18n="pr3_3">سجل بزباينك وطلباتهم</li></ul>
@@ -486,44 +511,86 @@
                     </div>
                 </div>
 
-                <!-- أسعار حسب الشغل -->
-                <div class="pr-rows">
-                    <div class="pr-r">
-                        <h3><a href="telegram-bot/" data-i18n="pr4_t">بوت تلغرام</a></h3>
-                        <p data-i18n="pr4_d">على قياس شغلك: طلبات وتنبيهات وحجوزات، بمحادثة وحدة.</p>
-                        <div class="pr-c"><span data-i18n="pr_from50">من ‎$50</span></div>
-                        <a href="#contact" class="pr-b" data-service="بوت تلغرام" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
-                    <div class="pr-r">
-                        <h3><a href="whatsapp-assistant/" data-i18n="pr5_t">مساعد ذكي على واتساب</a></h3>
-                        <div><p data-i18n="pr5_d">بيعرف شغلك وبيرد على زباينك عنك، حتى وإنت نايم. الربط بـQR من جهازك، مو عبر خدمة واتساب الرسمية للشركات.</p> <button type="button" class="pr-w" data-wyko hidden data-i18n="pr5_w">شفت وايكو بهالموقع؟ بدك متله لشغلك؟ جرّبه</button></div>
-                        <div class="pr-c"><span data-i18n="pr_wa">‎$35</span><small data-i18n="pr5_m">+ ‎$10 بالشهر</small></div>
+                <!-- باقي الخدمات: كل وحدة إلها مشهد صغير بيشرحها (التنسيق بملف assets/services.css) -->
+                <div class="bx-g">
+                    <article class="bx lg wa reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <div class="v-chat"><header><i class="ic"><svg><use href="#i-whatsapp"/></svg></i><span data-i18n="a_shop">محل الألبسة</span></header>
+                                <p class="in" data-i18n="a_c1">في منه قياس لارج؟</p>
+                                <p class="out ty"><span class="d"><b></b><b></b><b></b></span><span data-i18n="a_c2">أهلين! إي موجود، بتحب نثبّتلك الطلب؟</span></p>
+                                <p class="in" data-i18n="a_c3">إي، ثبّته</p>
+                                <p class="out" data-i18n="a_c4">تم، رقم طلبك 215</p></div>
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="whatsapp-assistant/" data-i18n="pr5_t">مساعد ذكي على واتساب</a></h3><div class="pr-c"><span data-i18n="pr_wa">‎$35</span><small data-i18n="pr5_m">+ ‎$10 بالشهر</small></div></div>
+                        <div class="bx-d"><p data-i18n="pr5_d">بيعرف شغلك وبيرد على زباينك عنك، حتى وإنت نايم. الربط بـQR من جهازك، مو عبر خدمة واتساب الرسمية للشركات.</p> <button type="button" class="pr-w" data-wyko hidden data-i18n="pr5_w">شفت وايكو بهالموقع؟ بدك متله لشغلك؟ جرّبه</button></div>
                         <a href="#contact" class="pr-b" data-service="مساعد ذكي على واتساب" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
-                    <div class="pr-r">
-                        <h3><a href="desktop-software/" data-i18n="pr6_t">برنامج كمبيوتر أو شغل خاص</a></h3>
-                        <p data-i18n="pr6_d">مبيعات ومخزون وحسابات بتشتغل بدون إنترنت، أو أي نظام بيناسب طريقة شغلك.</p>
-                        <div class="pr-c"><span data-i18n="pr_quote">حسب الطلب</span></div>
+                    </article>
+                    <article class="bx lg tg reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <div class="v-tg back"></div><div class="v-tg"><header><i class="ic"><svg><use href="#i-telegram"/></svg></i><span data-i18n="a_t1">بوت المحل</span><time dir="ltr">3:13 AM</time></header>
+                                <b data-i18n="a_t2">طلب جديد رقم 215</b><p><span data-i18n="a_t3">جاكيت، قياس لارج</span></p><footer><span data-i18n="a_t4">قبول الطلب</span><span data-i18n="a_t5">راسل الزبون</span></footer></div>
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="telegram-bot/" data-i18n="pr4_t">بوت تلغرام</a></h3><div class="pr-c"><span data-i18n="pr_from50">من ‎$50</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr4_d">على قياس شغلك: طلبات وتنبيهات وحجوزات، بمحادثة وحدة.</p></div>
+                        <a href="#contact" class="pr-b" data-service="بوت تلغرام" data-i18n="service_cta">اطلب الخدمة</a>
+                    </article>
+                    <article class="bx pc reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <div class="v-pc"><header><span data-i18n="a_p1">مبيعات اليوم</span><span data-i18n="a_p2">3 فواتير</span></header>
+                                <div class="v-bars"><i style="--h:38%;--i:0"></i><i style="--h:56%;--i:1"></i><i style="--h:44%;--i:2"></i><i style="--h:72%;--i:3"></i><i style="--h:60%;--i:4"></i><i style="--h:86%;--i:5"></i><i style="--h:100%;--i:6"></i></div>
+                                <div class="v-sum"><span data-i18n="a_p3">المجموع</span><b data-i18n="a_sum">640,000</b><span data-i18n="a_cur">ليرة سورية</span></div><div class="v-st"><span data-i18n="a_p4">المخزون</span><b data-i18n="a_p5">ضل 4 جاكيتات</b></div></div>
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="desktop-software/" data-i18n="pr6_t">برنامج كمبيوتر أو شغل خاص</a></h3><div class="pr-c"><span data-i18n="pr_quote">حسب الطلب</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr6_d">مبيعات ومخزون وحسابات بتشتغل بدون إنترنت، أو أي نظام بيناسب طريقة شغلك.</p></div>
                         <a href="#contact" class="pr-b" data-service="برنامج كمبيوتر أو شغل خاص" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
-                    <div class="pr-r">
-                        <h3><a href="graphic-design/" data-i18n="pr9_t">تصميم شعار وهوية بصرية</a></h3>
-                        <p data-i18n="pr9_d">شعار بـ ‎$13، هوية كاملة بـ ‎$41، بوست سوشال ميديا بـ ‎$11، وإعلانات ومطبوعات، من مصمم بفريقنا.</p>
-                        <div class="pr-c"><span data-i18n="pr_from11">من ‎$11</span></div>
+                    </article>
+                    <article class="bx ds reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <img src="assets/design/nabd-identity.webp" width="756" height="661" alt="" loading="lazy" decoding="async"><img src="assets/design/one-eleven-packaging.webp" width="766" height="670" alt="" loading="lazy" decoding="async"><img src="assets/design/one-eleven-logo.webp" width="795" height="696" alt="" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="graphic-design/" data-i18n="pr9_t">تصميم شعار وهوية بصرية</a></h3><div class="pr-c"><span data-i18n="pr_from11">من ‎$11</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr9_d">شعار بـ ‎$13، هوية كاملة بـ ‎$41، بوست سوشال ميديا بـ ‎$11، وإعلانات ومطبوعات، من مصمم بفريقنا.</p></div>
                         <a href="#contact" class="pr-b" data-service="تصميم شعار وهوية بصرية" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
-                    <div class="pr-r">
-                        <h3><a href="digital-invitations/" data-i18n="pr8_t">دعوات إلكترونية</a></h3>
-                        <p data-i18n="pr8_d">تصميم خاص لمناسبتك: دعوة وحدة بتبعتها للكل بـ ‎$18، أو نفس الدعوة وعليها اسم كل معزوم بـ ‎$25 للمناسبة كلها، لحد 50 اسم.</p>
-                        <div class="pr-c"><span data-i18n="pr_from18">من ‎$18</span></div>
-                        <a href="#contact" class="pr-b" data-service="دعوات إلكترونية" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
-                    <div class="pr-r">
-                        <h3><a href="syrian-domain/" data-i18n="pr7_t">حجز دومين سوري أو عالمي</a></h3>
-                        <p data-i18n="pr7_d">منكون الوسيط بينك وبين شركة الحجز، ومنحجزلك الاسم يلي بدك ياه: ⁦.sy⁩ أو ⁦.com⁩ وغيرهم.</p>
-                        <div class="pr-c"><span data-i18n="pr_domain">حسب الدومين</span></div>
+                    </article>
+                    <article class="bx dm reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <div class="v-url" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="v-type" data-i18n="dm_n">esm-mahallak.sy</span></div>
+                                <ul class="v-tld" dir="ltr"><li class="ok"><b>.sy</b><span data-i18n="dm_ok">متاح</span></li><li><b>.com</b><span data-i18n="dm_ok">متاح</span></li><li><b>.net</b><span data-i18n="dm_ok">متاح</span></li></ul>
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="syrian-domain/" data-i18n="pr7_t">حجز دومين سوري أو عالمي</a></h3><div class="pr-c"><span data-i18n="pr_domain">حسب الدومين</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr7_d">منكون الوسيط بينك وبين شركة الحجز، ومنحجزلك الاسم يلي بدك ياه: ⁦.sy⁩ أو ⁦.com⁩ وغيرهم.</p></div>
                         <a href="#contact" class="pr-b" data-service="حجز دومين سوري أو عالمي" data-i18n="service_cta">اطلب الخدمة</a>
-                    </div>
+                    </article>
+                    <article class="bx lg iv reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <img src="assets/invitations/soft-floral.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><img src="assets/invitations/night.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><img src="assets/invitations/oriental.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><img src="assets/invitations/envelope.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><img src="assets/invitations/classic-light.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3><a href="digital-invitations/" data-i18n="pr8_t">دعوات إلكترونية</a></h3><div class="pr-c"><span data-i18n="pr_from18">من ‎$18</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr8_d">تصميم خاص لمناسبتك: دعوة وحدة بتبعتها للكل بـ ‎$18، أو نفس الدعوة وعليها اسم كل معزوم بـ ‎$25 للمناسبة كلها، لحد 50 اسم.</p> <a class="pr-w" href="digital-invitations/" data-i18n="pr8_w">شوف نماذج الدعوات</a></div>
+                        <a href="#contact" class="pr-b" data-service="دعوات إلكترونية" data-i18n="service_cta">اطلب الخدمة</a>
+                    </article>
+                    <article class="bx lg vi reveal">
+                        <div class="bx-v" aria-hidden="true">
+                            <div class="bx-s">
+                                <div class="v-fr l"></div><div class="v-fr r"></div><div class="v-fr m"><i class="ic"><svg><use href="#i-mitten"/></svg></i><b data-i18n="a_new">وصلت الشتوية</b><span class="v-pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span><span class="v-tm"><i></i></span></div>
+                            </div>
+                        </div>
+                        <div class="bx-h"><h3 data-i18n="pr10_t">فيديو إعلاني بالذكاء الاصطناعي</h3><div class="pr-c"><span data-i18n="pr_quote">حسب الطلب</span></div></div>
+                        <div class="bx-d"><p data-i18n="pr10_d">شخصية بتحكي عن شغلك، أو موشن من صور منتجاتك. طولي وجاهز للريلز.</p></div>
+                        <a href="#contact" class="pr-b" data-service="فيديو إعلاني بالذكاء الاصطناعي" data-i18n="service_cta">اطلب الخدمة</a>
+                    </article>
                 </div>
 
                 <p class="pr-note" data-i18n="pr_note">المواقع والبوتات والبرامج فيها جولتين تعديل. الدومين مو محسوب بسعرها، ومنحجزلك ياه إذا بدك.</p>
@@ -537,7 +604,7 @@
                 <div class="text-center mb-16 reveal">
                     <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="projects_heading" data-i18n-html>شغل <span class="text-gradient">سلّمناه</span></h2>
                     <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto rounded-full mb-4"></div>
-                    <p class="text-grayText max-w-2xl mx-auto" data-i18n="projects_sub">منصة خانك، ومواقع عملناها لناس متلك.</p>
+                    <p class="text-grayText max-w-2xl mx-auto" data-i18n="projects_sub">منصة خانك، ومواقع وتطبيقات عملناها لناس متلك.</p>
                 </div>
 
                 <!-- خانك: المشروع الأول -->
@@ -547,7 +614,7 @@
                         <h3 data-i18n="kh_t">خانك</h3>
                         <p class="kh-d" data-i18n="kh_d">بتفتح متجرك أونلاين بالليرة والدولار، وطلباتك بتوصلك على تلغرام وواتساب. ومن لوحة التحكم بتدير الطلبات والمخزون والزباين.</p>
                         <p class="kh-s" data-i18n="kh_s">تجربة 7 أيام ببلاش. إدارة الطلبات والمخزون والزباين بباقة احترافي.</p>
-                        <a class="kh-a" href="https://khanaksy.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="kh_btn">جرّب خانك</span> <i class="fas fa-arrow-up-right-from-square text-sm"></i></a>
+                        <a class="kh-a" href="https://khanaksy.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="kh_btn">جرّب خانك</span> <i class="ic text-sm" aria-hidden="true"><svg><use href="#i-arrow-up-right-from-square"/></svg></i></a>
                     </div>
                     <div class="kh-v" aria-hidden="true">
                         <div class="kh-box">
@@ -560,12 +627,13 @@
                             <div class="kh-shop">
                                 <b data-i18n="kh_sh">متجر الورد</b>
                                 <div class="kh-ban" data-i18n="kh_bn">وصلت التشكيلة الشتوية</div>
-                                <div class="kh-g"><div><i class="fas fa-spray-can-sparkles"></i><span data-i18n="kh_i1">عطر عود</span><b data-i18n="kh_c1">185,000 ل.س</b></div><div><i class="fas fa-shirt"></i><span data-i18n="kh_i2">قميص كتان</span><b data-i18n="kh_c2">95,000 ل.س</b></div><div><i class="fas fa-bag-shopping"></i><span data-i18n="kh_i3">حقيبة جلد</span><b data-i18n="kh_c3">240,000 ل.س</b></div><div><i class="fas fa-clock"></i><span data-i18n="kh_i4">ساعة</span><b data-i18n="kh_c4">310,000 ل.س</b></div></div>
+                                <div class="kh-g"><div><i class="ic" aria-hidden="true"><svg><use href="#i-spray-can-sparkles"/></svg></i><span data-i18n="kh_i1">عطر عود</span><b data-i18n="kh_c1">185,000 ل.س</b></div><div><i class="ic" aria-hidden="true"><svg><use href="#i-shirt"/></svg></i><span data-i18n="kh_i2">قميص كتان</span><b data-i18n="kh_c2">95,000 ل.س</b></div><div><i class="ic" aria-hidden="true"><svg><use href="#i-bag-shopping"/></svg></i><span data-i18n="kh_i3">حقيبة جلد</span><b data-i18n="kh_c3">240,000 ل.س</b></div><div><i class="ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></i><span data-i18n="kh_i4">ساعة</span><b data-i18n="kh_c4">310,000 ل.س</b></div></div>
                             </div>
                         </div>
                     </div>
                 </article>
 
+                <!-- مواقع الزباين بدون روابط: صور كاملة بتنفتح هون. الصور بـ assets/projects/full -->
                 <div class="pj-g">
                     <!-- المشروع 6 -->
                     <article class="pj reveal">
@@ -573,16 +641,17 @@
                         <div class="pj-b">
                             <h3 data-i18n="p6_title">زيد الخير الطيان</h3>
                             <p data-i18n="p6_desc">موقع لمنتج محتوى إعلامي بستايل سينمائي، وأعماله مرتبة حسب النوع.</p>
-                            <a class="pj-a" href="https://zaid-altayan.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="project_btn">افتح الموقع</a>
+                            <button type="button" class="pj-a" data-shots="zaid" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
 
-                    <!-- المشروع 4: الموقع مسكّر حالياً، فما في زر. لما يرجع ضيف زر متل باقي المشاريع -->
+                    <!-- المشروع 4: تطبيق -->
                     <article class="pj reveal">
-                        <img src="assets/projects/denta-line.webp" width="960" height="600" alt="موقع عيادات Denta Line" loading="lazy" decoding="async">
+                        <img src="assets/projects/denta-line-app.webp" width="960" height="600" alt="لوحة التحكم بتطبيق عيادات Denta Line" loading="lazy" decoding="async">
                         <div class="pj-b">
-                            <h3 data-i18n="p4_title">Denta Line Clinics</h3>
-                            <p data-i18n="p4_desc">موقع عيادة أسنان: الخدمات والفريق الطبي وصور الحالات، والمريض بيحجز موعده منه.</p>
+                            <h3 data-i18n="p4_title">تطبيق عيادات Denta Line</h3>
+                            <p data-i18n="p4_desc">تطبيق لإدارة عيادة أسنان: المرضى والمواعيد ومخطط الأسنان والحسابات والمخزون، وكل موظف إله صلاحياته.</p>
+                            <button type="button" class="pj-a" data-shots="denta" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
 
@@ -591,36 +660,38 @@
                         <img src="assets/projects/hamza-ellawi.webp" width="960" height="600" alt="موقع محمد حمزة علاوي" loading="lazy" decoding="async">
                         <div class="pj-b">
                             <h3 data-i18n="p3_title">محمد حمزة علاوي</h3>
-                            <p data-i18n="p3_desc">موقع شخصي لخبير تصوير وإنتاج، بيعرض خبراته وأعماله.</p>
-                            <a class="pj-a" href="https://hamza-ellawi.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="project_btn">افتح الموقع</a>
+                            <p data-i18n="p3_desc">موقع شخصي لصانع محتوى مرئي وطيّار درون: أعماله وخبراته، والزبون بيحجز موعده منه.</p>
+                            <button type="button" class="pj-a" data-shots="hamza" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
 
-                    <!-- المشروع 1: الموقع مسكّر حالياً، فما في زر. لما يرجع ضيف زر متل باقي المشاريع -->
+                    <!-- المشروع 1 -->
                     <article class="pj reveal">
                         <img src="assets/projects/furqan.webp" width="960" height="600" alt="موقع ثانوية الفرقان الشرعية" loading="lazy" decoding="async">
                         <div class="pj-b">
                             <h3 data-i18n="p1_title">ثانوية الفرقان الشرعية</h3>
                             <p data-i18n="p1_desc">موقع مدرسة فيه المعلومات والكتب وبرنامج الدوام، والأهل بيسجّلوا أونلاين.</p>
+                            <button type="button" class="pj-a" data-shots="furqan" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
 
                     <!-- المشروع 5 -->
                     <article class="pj reveal">
-                        <img src="assets/projects/million-game.webp" width="960" height="600" alt="لعبة من سيربح المليون للرياضيات" loading="lazy" decoding="async">
+                        <img src="assets/projects/teacher-platform.webp" width="960" height="600" alt="لوحة التحكم بمنصة المدرّس" loading="lazy" decoding="async">
                         <div class="pj-b">
-                            <h3 data-i18n="p5_title">من سيربح المليون، تحدي الرياضيات</h3>
-                            <p data-i18n="p5_desc">لعبة رياضيات للصف: لاعب واحد أو فرق، مع نقاط ووسائل مساعدة.</p>
-                            <a class="pj-a" href="https://1-million.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="project_btn">افتح الموقع</a>
+                            <h3 data-i18n="p5_title">منصة المدرّس</h3>
+                            <p data-i18n="p5_desc">نموذج منصة للأساتذة: الطلاب والواجبات والعلامات وأوراق العمل، وكل طالب بيفوت من حسابه.</p>
+                            <button type="button" class="pj-a" data-shots="teacher" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
 
-                    <!-- المشروع 2: الموقع مسكّر حالياً، فما في زر. لما يرجع ضيف زر متل باقي المشاريع -->
+                    <!-- المشروع 2 -->
                     <article class="pj reveal">
                         <img src="assets/projects/eng-mohamed.webp" width="960" height="600" alt="موقع المهندس محمد برنجكجي" loading="lazy" decoding="async">
                         <div class="pj-b">
                             <h3 data-i18n="p2_title">المهندس محمد برنجكجي</h3>
                             <p data-i18n="p2_desc">موقع شخصي لمدرّس رياضيات: خبراته ومبادراته، وزر تواصل مباشر.</p>
+                            <button type="button" class="pj-a" data-shots="eng" data-i18n="project_btn">شوف الصور كاملة</button>
                         </div>
                     </article>
                 </div>
@@ -641,7 +712,6 @@
                 <div class="reviews-scroll flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6 md:flex-wrap md:justify-center md:overflow-visible md:mx-0 md:px-0 reveal">
 
                     <article class="flex-none w-[85%] snap-center md:w-[calc(50%-0.75rem)] bg-dark rounded-2xl border border-gray-800 hover-gold-glow transition-all duration-300 p-7 flex flex-col relative overflow-hidden">
-                        <i class="fas fa-quote-right text-gold/10 text-5xl absolute top-4 start-5 pointer-events-none"></i>
                         <p class="text-grayText text-sm leading-relaxed mb-6 flex-1 relative z-10" data-i18n="review1_text">عملّلي YK10 بورتفوليو مرتب وبيمثّلني منيح، وكانوا متعاونين بكل التعديلات اللي طلبتها. بنصح فيهم.</p>
                         <div class="flex items-center gap-3 border-t border-gray-800 pt-4 relative z-10">
                             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-dark font-extrabold flex items-center justify-center flex-none" data-i18n="review1_avatar">ح</div>
@@ -653,7 +723,6 @@
                     </article>
 
                     <article class="flex-none w-[85%] snap-center md:w-[calc(50%-0.75rem)] bg-dark rounded-2xl border border-gray-800 hover-gold-glow transition-all duration-300 p-7 flex flex-col relative overflow-hidden">
-                        <i class="fas fa-quote-right text-gold/10 text-5xl absolute top-4 start-5 pointer-events-none"></i>
                         <p class="text-grayText text-sm leading-relaxed mb-6 flex-1 relative z-10" data-i18n="review2_text">البورتفوليو طلع نظيف وسريع، والتعامل مع YK10 كان مريح من أول يوم لآخر يوم.</p>
                         <div class="flex items-center gap-3 border-t border-gray-800 pt-4 relative z-10">
                             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-dark font-extrabold flex items-center justify-center flex-none" data-i18n="review2_avatar">ز</div>
@@ -664,7 +733,6 @@
                         </div>
                     </article>
                     <article class="flex-none w-[85%] snap-center md:w-[calc(50%-0.75rem)] bg-dark rounded-2xl border border-gray-800 hover-gold-glow transition-all duration-300 p-7 flex flex-col relative overflow-hidden">
-                        <i class="fas fa-quote-right text-gold/10 text-5xl absolute top-4 start-5 pointer-events-none"></i>
                         <p class="text-grayText text-sm leading-relaxed mb-6 flex-1 relative z-10" data-i18n="review4_text">عملّلي YK10 موقع مرتب وسهل الاستخدام، وكانوا صبورين معي بالتعديلات لحتى طلع متل ما بدي.</p>
                         <div class="flex items-center gap-3 border-t border-gray-800 pt-4 relative z-10">
                             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-dark font-extrabold flex items-center justify-center flex-none" data-i18n="review4_avatar">م</div>
@@ -676,7 +744,6 @@
                     </article>
 
                     <article class="flex-none w-[85%] snap-center md:w-[calc(50%-0.75rem)] bg-dark rounded-2xl border border-gray-800 hover-gold-glow transition-all duration-300 p-7 flex flex-col relative overflow-hidden">
-                        <i class="fas fa-quote-right text-gold/10 text-5xl absolute top-4 start-5 pointer-events-none"></i>
                         <p class="text-grayText text-sm leading-relaxed mb-6 flex-1 relative z-10" data-i18n="review5_text">الموقع اللي عملّوه إلي YK10 صار واجهة محترمة لشغلي قدام الزباين، وسهّل علي إشارك شغلي مع أي حدا. شغل مرتب وتعامل ممتاز.</p>
                         <div class="flex items-center gap-3 border-t border-gray-800 pt-4 relative z-10">
                             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-dark font-extrabold flex items-center justify-center flex-none" data-i18n="review5_avatar">ع</div>
@@ -694,7 +761,7 @@
                     <p class="text-grayText mb-4" data-i18n="reviews_cta_text">اشتغلت معنا؟ بيهمنا نسمع رأيك</p>
                     <a href="https://wa.me/message/6LHRU6HTBT2EO1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-dark px-8 py-3 rounded-full font-bold transition-all">
                         <span data-i18n="reviews_cta_btn">شاركنا رأيك عالواتس</span>
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i>
                     </a>
                 </div>
             </div>
@@ -734,7 +801,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq1_q">بتعملوا برنامج على قياس شغلي؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq1_a">إي. بتشرحلنا كيف بتشتغل، ومنبنيلك برنامج كمبيوتر أو نظام على الويب بيناسبك.</div>
                     </div>
@@ -743,7 +810,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq2_q">برامج الكمبيوتر بتشتغل بدون إنترنت؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq2_a">إي، بتشتغل كاملة بدون إنترنت، وبياناتك بتضل على جهازك.</div>
                     </div>
@@ -752,7 +819,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq3_q">كم بياخد وقت المشروع؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq3_a">الصفحات التعريفية والبوتات البسيطة عادةً كم يوم. البرامج من أسبوع لكم أسبوع. منعطيك المدة بعد ما نعرف طلبك.</div>
                     </div>
@@ -761,7 +828,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq4_q">فيني عدّل عالمشروع بعد التسليم؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq4_a">إي، منضيف ميزات جديدة لما تحتاجها. وفي فترة دعم بعد التسليم لنتأكد إن كل شي شغّال.</div>
                     </div>
@@ -770,7 +837,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq5_q">كيف بطلب خدمة؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq5_a">عبّي النموذج تحت، وبينفتحلك واتساب ورسالتك جاهزة. أو احكي معنا عالواتساب دغري.</div>
                     </div>
@@ -779,7 +846,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq6_q">كم سعر تصميم موقع أو متجر إلكتروني في سوريا؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq6_a">الصفحة التعريفية بـ ‎$75، والمتجر الإلكتروني بـ ‎$100، والمتجر مع إدارة الطلبات والعملاء بـ ‎$200. كل سعر فيه جولتين تعديل، والدومين مو محسوب بالسعر.</div>
                     </div>
@@ -788,7 +855,7 @@
                     <div class="faq-item bg-darkGray mb-4 rounded-xl border border-gray-800 overflow-hidden cursor-pointer transition-all hover:border-gold/50">
                         <div class="p-5 flex justify-between items-center faq-header" tabindex="0" role="button" aria-expanded="false">
                             <h3 class="font-bold text-lg text-white" data-i18n="faq7_q">شو الفرق بين متجر خاص ومنصة خانك؟</h3>
-                            <i class="fas fa-chevron-down text-gold transition-transform duration-300 faq-icon"></i>
+                            <i class="ic text-gold transition-transform duration-300 faq-icon" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                         </div>
                         <div class="faq-answer px-5 text-grayText text-sm leading-relaxed" data-i18n="faq7_a">خانك منصتنا الجاهزة: بتفتح متجرك لحالك من ‎$8 بالشهر. المتجر الخاص منصممه على شغلك إنت، وسعره من ‎$100 مرة وحدة.</div>
                     </div>
@@ -836,12 +903,13 @@
                                     <option value="مساعد ذكي على واتساب" data-i18n="option5">مساعد ذكي على واتساب</option>
                                     <option value="برنامج كمبيوتر أو شغل خاص" data-i18n="option6">برنامج كمبيوتر أو شغل خاص</option>
                                     <option value="تصميم شعار وهوية بصرية" data-i18n="option11">تصميم شعار وهوية بصرية</option>
+                                    <option value="فيديو إعلاني بالذكاء الاصطناعي" data-i18n="option12">فيديو إعلاني بالذكاء الاصطناعي</option>
                                     <option value="دعوات إلكترونية" data-i18n="option10">دعوات إلكترونية</option>
                                     <option value="حجز دومين سوري أو عالمي" data-i18n="option9">حجز دومين سوري أو عالمي</option>
                                     <option value="استشارة تقنية" data-i18n="option7">استشارة تقنية</option>
                                     <option value="غير ذلك" data-i18n="option8">غير ذلك</option>
                                 </select>
-                                <i class="fas fa-chevron-down text-gold text-sm absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <i class="ic text-gold text-sm absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><svg><use href="#i-chevron-down"/></svg></i>
                             </div>
                         </div>
 
@@ -854,14 +922,14 @@
                         <!-- زر الإرسال عبر واتساب -->
                         <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-dark font-bold text-lg py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] flex justify-center items-center gap-3">
                             <span data-i18n="submit_btn">ابعت الطلب عالواتساب</span>
-                            <i class="fab fa-whatsapp text-2xl"></i>
+                            <i class="ic text-2xl" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i>
                         </button>
 
                         <p class="form-n" data-i18n="form_note">بتنحفظ نسخة من طلبك عنا لنقدر نرد عليك.</p>
 
                         <!-- بديل: إرسال عبر الإيميل (لمن لا يستخدم واتساب) -->
                         <a id="email-fallback" href="mailto:info@yk10.sy" class="w-full text-grayText hover:text-gold text-sm font-bold flex justify-center items-center gap-2 transition-colors">
-                            <i class="fas fa-envelope"></i>
+                            <i class="ic" aria-hidden="true"><svg><use href="#i-envelope"/></svg></i>
                             <span data-i18n="email_fallback_btn">أو ابعتلنا إيميل</span>
                         </a>
                     </form>
@@ -879,16 +947,16 @@
 
             <div class="mt-7 flex justify-center gap-4">
                 <a href="https://www.instagram.com/yk10_softwer/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" data-i18n-aria="aria_instagram" class="w-12 h-12 bg-darkGray rounded-full flex items-center justify-center text-grayText hover:text-gold hover:border-gold border border-transparent transition-all">
-                    <i class="fab fa-instagram text-xl"></i>
+                    <i class="ic text-xl" aria-hidden="true"><svg><use href="#i-instagram"/></svg></i>
                 </a>
                 <a href="https://www.facebook.com/profile.php?id=61588726841257" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" data-i18n-aria="aria_facebook" class="w-12 h-12 bg-darkGray rounded-full flex items-center justify-center text-grayText hover:text-gold hover:border-gold border border-transparent transition-all">
-                    <i class="fab fa-facebook-f text-xl"></i>
+                    <i class="ic text-xl" aria-hidden="true"><svg><use href="#i-facebook-f"/></svg></i>
                 </a>
                 <a href="https://wa.me/963992481591" target="_blank" rel="noopener noreferrer" aria-label="واتساب" data-i18n-aria="aria_whatsapp" class="w-12 h-12 bg-darkGray rounded-full flex items-center justify-center text-grayText hover:text-gold hover:border-gold border border-transparent transition-all">
-                    <i class="fab fa-whatsapp text-xl"></i>
+                    <i class="ic text-xl" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i>
                 </a>
                 <a href="mailto:info@yk10.sy" aria-label="البريد الإلكتروني" data-i18n-aria="aria_email" class="w-12 h-12 bg-darkGray rounded-full flex items-center justify-center text-grayText hover:text-gold hover:border-gold border border-transparent transition-all">
-                    <i class="fas fa-envelope text-xl"></i>
+                    <i class="ic text-xl" aria-hidden="true"><svg><use href="#i-envelope"/></svg></i>
                 </a>
             </div>
 
@@ -898,7 +966,7 @@
 
     <!-- زر واتساب العائم -->
     <a href="https://wa.me/963992481591" id="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" data-i18n-aria="aria_floating_wa" class="fixed bottom-6 left-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_rgba(34,197,94,0.4)] hover:scale-110 transition-transform z-50">
-        <i class="fab fa-whatsapp"></i>
+        <i class="ic" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></i>
     </a>
 
     <script>
@@ -970,7 +1038,15 @@
             const whatsappUrl = `https://wa.me/${COMPANY_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
             window.open(whatsappUrl, '_blank');
 
-            // نسخة من الطلب بتنحفظ بـNetlify (Forms)، لحتى ما يضيع إذا الزبون ما كبس إرسال بواتساب
+            // الطلب بيوصل دغري على تلغرام، حتى إذا الزبون ما كبس إرسال بواتساب
+            fetch('/api/lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+                keepalive: true
+            }).catch(() => { /* واتساب مفتوح أصلاً */ });
+
+            // ونسخة احتياطية بتنحفظ بـNetlify (Forms)، وهي مجانية
             fetch('/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -1066,6 +1142,45 @@
             next.focus({ preventScroll: true });
         });
 
+        // --- صور المشاريع كاملة: بتنفتح جوّا الموقع، وبتتحمّل بس لما الزبون يكبس ---
+        const SHOTS = {
+            // الاسم: [صور الكمبيوتر، صور الموبايل]، وكل صورة: [الملف، العرض، الطول]
+            zaid: [[['zaid-d', 1280, 5991]], [['zaid-m', 585, 15200]]],
+            hamza: [[['hamza-d', 1280, 5444]], [['hamza-m', 585, 11685]]],
+            furqan: [[['furqan-d', 1280, 5763]], [['furqan-m', 585, 14357]]],
+            eng: [[['eng-d', 1280, 4468]], [['eng-m', 585, 11781]]],
+            denta: [[['denta-1', 1280, 800], ['denta-2', 1280, 800], ['denta-3', 1280, 800], ['denta-4', 1280, 800], ['denta-5', 1280, 800], ['denta-6', 1280, 800], ['denta-7', 1280, 800]], [['denta-m1', 585, 1266], ['denta-m2', 585, 1266], ['denta-2', 1280, 800], ['denta-3', 1280, 800], ['denta-4', 1280, 800], ['denta-5', 1280, 800], ['denta-6', 1280, 800], ['denta-7', 1280, 800]]],
+            teacher: [[['teacher-1', 1280, 800], ['teacher-2', 1280, 800], ['teacher-3', 1280, 800], ['teacher-4', 1280, 800], ['teacher-5', 1280, 800]], [['teacher-m1', 585, 1826], ['teacher-2', 1280, 800], ['teacher-3', 1280, 800], ['teacher-4', 1280, 800], ['teacher-5', 1280, 800]]]
+        };
+        const shots = document.createElement('dialog');
+        shots.className = 'sh';
+        shots.innerHTML = '<div class="sh-t"><h3 id="sh-h"></h3><button type="button" class="sh-x"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sh-b" tabindex="0"></div>';
+        shots.setAttribute('aria-labelledby', 'sh-h');
+        document.body.append(shots);
+        const closeShots = () => { if (history.state && history.state.shots) history.back(); else shots.close(); };
+        function openShots(card) {
+            const t = translations[currentLang], list = SHOTS[card.querySelector('[data-shots]').dataset.shots][window.innerWidth < 700 ? 1 : 0];
+            const title = card.querySelector('h3').textContent, box = shots.querySelector('.sh-b');
+            shots.querySelector('h3').textContent = title;
+            shots.querySelector('.sh-x').setAttribute('aria-label', t.shots_close);
+            box.replaceChildren(...list.map(([f, w, h], i) => Object.assign(new Image(w, h), { src: `/assets/projects/full/${f}.webp`, alt: `${t.shots_alt}: ${title}${list.length > 1 ? ' ' + (i + 1) : ''}` })));
+            shots.showModal();
+            document.documentElement.classList.add('sh-on');
+            box.scrollTop = 0;
+            box.focus({ preventScroll: true });
+            // زر الرجوع بالموبايل بيسكّر الصور، وما بيطلّع الزبون من الموقع
+            history.pushState({ shots: true }, '');
+        }
+        document.querySelectorAll('.pj').forEach(card => {
+            card.querySelector('[data-shots]').addEventListener('click', () => openShots(card));
+            card.querySelector('img').addEventListener('click', () => openShots(card));
+        });
+        shots.querySelector('.sh-x').addEventListener('click', closeShots);
+        shots.addEventListener('click', e => { if (e.target === shots) closeShots(); });
+        shots.addEventListener('cancel', e => { e.preventDefault(); closeShots(); });
+        shots.addEventListener('close', () => document.documentElement.classList.remove('sh-on'));
+        window.addEventListener('popstate', () => { if (shots.open) shots.close(); });
+
         // --- زر "اطلب الخدمة" بيختار الخدمة بالنموذج لحاله ---
         document.querySelectorAll('[data-service]').forEach(link => {
             link.addEventListener('click', () => {
@@ -1126,19 +1241,25 @@
         // =====================================================
         const translations = {
             ar: {
+                pr10_t: "فيديو إعلاني بالذكاء الاصطناعي",
+                pr10_d: "شخصية بتحكي عن شغلك، أو موشن من صور منتجاتك. طولي وجاهز للريلز.",
+                pr8_w: "شوف نماذج الدعوات",
+                option12: "فيديو إعلاني بالذكاء الاصطناعي",
                 pj_more: "كل الأعمال",
                 pr5_w: "شفت وايكو بهالموقع؟ بدك متله لشغلك؟ جرّبه",
                 form_note: "بتنحفظ نسخة من طلبك عنا لنقدر نرد عليك.",
                 projects_heading: "شغل <span class=\"text-gradient\">سلّمناه</span>",
-                projects_sub: "منصة خانك، ومواقع عملناها لناس متلك.",
-                project_btn: "افتح الموقع",
+                projects_sub: "منصة خانك، ومواقع وتطبيقات عملناها لناس متلك.",
+                project_btn: "شوف الصور كاملة",
+                shots_close: "سكّر الصور",
+                shots_alt: "صورة كاملة من الشغل",
                 p1_title: "ثانوية الفرقان الشرعية",
                 p1_desc: "موقع مدرسة فيه المعلومات والكتب وبرنامج الدوام، والأهل بيسجّلوا أونلاين.",
                 p2_desc: "موقع شخصي لمدرّس رياضيات: خبراته ومبادراته، وزر تواصل مباشر.",
-                p3_desc: "موقع شخصي لخبير تصوير وإنتاج، بيعرض خبراته وأعماله.",
-                p4_desc: "موقع عيادة أسنان: الخدمات والفريق الطبي وصور الحالات، والمريض بيحجز موعده منه.",
-                p5_title: "من سيربح المليون، تحدي الرياضيات",
-                p5_desc: "لعبة رياضيات للصف: لاعب واحد أو فرق، مع نقاط ووسائل مساعدة.",
+                p3_desc: "موقع شخصي لصانع محتوى مرئي وطيّار درون: أعماله وخبراته، والزبون بيحجز موعده منه.",
+                p4_desc: "تطبيق لإدارة عيادة أسنان: المرضى والمواعيد ومخطط الأسنان والحسابات والمخزون، وكل موظف إله صلاحياته.",
+                p5_title: "منصة المدرّس",
+                p5_desc: "نموذج منصة للأساتذة: الطلاب والواجبات والعلامات وأوراق العمل، وكل طالب بيفوت من حسابه.",
                 p6_desc: "موقع لمنتج محتوى إعلامي بستايل سينمائي، وأعماله مرتبة حسب النوع.",
                 why_heading: "ليش <span class=\"text-gradient\">YK10</span>؟",
                 why_desc: "لأنك بتعرف السعر من الأول، ومنضل معك لحد ما يطلع الشغل متل ما بدك.",
@@ -1276,6 +1397,8 @@
                 pr_from50: "من ‎$50",
                 pr_wa: "‎$35",
                 pr_quote: "حسب الطلب",
+                dm_n: "esm-mahallak.sy",
+                dm_ok: "متاح",
                 pr_from11: "من ‎$11",
                 pr9_t: "تصميم شعار وهوية بصرية",
                 pr9_d: "شعار بـ ‎$13، هوية كاملة بـ ‎$41، بوست سوشال ميديا بـ ‎$11، وإعلانات ومطبوعات، من مصمم بفريقنا.",
@@ -1291,7 +1414,8 @@
                 service_cta: "اطلب الخدمة",
                 pr_note: "المواقع والبوتات والبرامج فيها جولتين تعديل. الدومين مو محسوب بسعرها، ومنحجزلك ياه إذا بدك.",
                 pr_kh: "بدك تبلّش بسرعة؟ <a href=\"https://khanaksy.com/\" target=\"_blank\" rel=\"noopener noreferrer\">خانك</a>، من ‎$8 بالشهر. بدك متجر خاص فيك؟ من ‎$100.",
-                stats_services_num: "9",
+                stats_services_num: "10",
+                stats_support_num: "24/24",
                 kh_by: "منصتنا الخاصة",
                 kh_t: "خانك",
                 kh_d: "بتفتح متجرك أونلاين بالليرة والدولار، وطلباتك بتوصلك على تلغرام وواتساب. ومن لوحة التحكم بتدير الطلبات والمخزون والزباين.",
@@ -1337,7 +1461,7 @@
                 stats_support_label: "دعم فني بعد التسليم",
                 p2_title: "المهندس محمد برنجكجي",
                 p3_title: "محمد حمزة علاوي",
-                p4_title: "Denta Line Clinics",
+                p4_title: "تطبيق عيادات Denta Line",
                 p6_title: "زيد الخير الطيان",
                 reviews_tag: "آراء العملاء",
                 reviews_heading: 'شو قالوا عن <span class="text-gradient">YK10</span>',
@@ -1370,23 +1494,30 @@
                 aria_instagram: "إنستغرام", aria_facebook: "فيسبوك", aria_whatsapp: "واتساب", aria_email: "البريد الإلكتروني",
                 aria_footer_brand: "YK10 Software - العودة إلى الرئيسية",
                 aria_floating_wa: "تواصل معنا عبر واتساب",
+                aria_theme: "الوضع الفاتح",
                 aria_menu_btn: "فتح القائمة",
                 aria_menu_btn_close: "إغلاق القائمة",
             },
             en: {
+                pr10_t: "AI video ad",
+                pr10_d: "A character who talks about your business, or motion from your product photos. Vertical and ready for Reels.",
+                pr8_w: "See sample invitations",
+                option12: "AI video ad",
                 pj_more: "All projects",
                 pr5_w: "Seen Wyko on this site? Want one like it? Try it",
                 form_note: "We keep a copy of your request so we can reply.",
                 projects_heading: "Work we've <span class=\"text-gradient\">delivered</span>",
-                projects_sub: "Our own platform, and sites we built for people like you.",
-                project_btn: "Open the site",
+                projects_sub: "Our own platform, and sites and apps we built for people like you.",
+                project_btn: "See full screenshots",
+                shots_close: "Close screenshots",
+                shots_alt: "Full screenshot of the project",
                 p1_title: "Al-Furqan Islamic Secondary School",
                 p1_desc: "A school site with information, books, and class schedules, where parents register online.",
                 p2_desc: "A personal site for a maths teacher: his experience, his initiatives, and a direct contact button.",
-                p3_desc: "A personal site for a photography and production expert, showing his experience and work.",
-                p4_desc: "A dental clinic site with services, the medical team, and case photos, where patients book their appointment.",
-                p5_title: "Who Wants to Be a Millionaire, maths challenge",
-                p5_desc: "A classroom maths game for one player or teams, with points and lifelines.",
+                p3_desc: "A personal site for a video creator and drone pilot, with his work, his experience, and appointment booking.",
+                p4_desc: "An app that runs a dental clinic: patients, appointments, dental charts, accounts, and stock, with permissions for each staff member.",
+                p5_title: "Teacher platform",
+                p5_desc: "A demo platform for teachers: students, homework, grades, and worksheets, with an account for every student.",
                 p6_desc: "A cinematic site for a media producer, with his work sorted by type.",
                 why_heading: "Why <span class=\"text-gradient\">YK10</span>?",
                 why_desc: "Because you know the price from the start, and we stay with you until the work is how you want it.",
@@ -1524,6 +1655,8 @@
                 pr_from50: "From $50",
                 pr_wa: "$35",
                 pr_quote: "By quote",
+                dm_n: "your-shop.sy",
+                dm_ok: "Available",
                 pr_from11: "From $11",
                 pr9_t: "Logo and brand identity design",
                 pr9_d: "A logo at $13, a full brand identity at $41, a social media post at $11, plus ads and print, by our team's designer.",
@@ -1539,7 +1672,8 @@
                 service_cta: "Request this",
                 pr_note: "Websites, bots, and software include two rounds of edits. The domain is not included, and we can book it for you.",
                 pr_kh: "Want to start fast? <a href=\"https://khanaksy.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Khanak</a>, from $8 a month. Want a store of your own? From $100.",
-                stats_services_num: "9",
+                stats_services_num: "10",
+                stats_support_num: "24/7",
                 kh_by: "Our own platform",
                 kh_t: "Khanak",
                 kh_d: "Open your store online in Syrian pounds and dollars, and get orders on Telegram and WhatsApp. Manage orders, stock, and customers from the dashboard.",
@@ -1585,7 +1719,7 @@
                 stats_support_label: "Support After Delivery",
                 p2_title: "Eng. Mohamed Barnjakji",
                 p3_title: "Mohamed Hamza Allawi",
-                p4_title: "Denta Line Clinics",
+                p4_title: "Denta Line clinic app",
                 p6_title: "Zaid Al-Khair Altayan",
                 reviews_tag: "Client Reviews",
                 reviews_heading: 'What Clients Say About <span class="text-gradient">YK10</span>',
@@ -1618,6 +1752,7 @@
                 aria_instagram: "Instagram", aria_facebook: "Facebook", aria_whatsapp: "WhatsApp", aria_email: "Email",
                 aria_footer_brand: "YK10 Software - Back to home",
                 aria_floating_wa: "Contact us via WhatsApp",
+                aria_theme: "Light mode",
                 aria_menu_btn: "Open menu",
                 aria_menu_btn_close: "Close menu",
             }

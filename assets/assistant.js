@@ -9,7 +9,7 @@
       role: 'مساعد YK10 الذكي', close: 'سكّر المحادثة', hide: 'صغّر المساعد', open: 'افتح المحادثة مع وايكو، المساعد الذكي',
       hi: 'أهلين، أنا وايكو.', sub: 'احكيلي عن شغلك، وبدلّك شو بيناسبك وقديش بيكلّف.',
       q: ['بدي موقع لشغلي', 'بدي بوت يرد عني', 'كم الأسعار؟', 'متجر خاص ولا خانك؟'], direct: 'أو احكي معنا عالواتساب',
-      ph: 'اكتب سؤالك...', send: 'ابعت', note: 'ذكاء اصطناعي وممكن يغلط. لا تكتب معلومات خاصة.', human: 'احكي مع إنسان', fresh: 'محادثة جديدة',
+      ph: 'اكتب سؤالك...', send: 'ابعت', note: 'ذكاء اصطناعي وممكن يغلط. المحادثة بتوصل لفريقنا، فلا تكتب معلومات خاصة.', human: 'احكي مع إنسان', fresh: 'محادثة جديدة',
       wa: 'كمّل عالواتساب', waMsg: 'مرحبا، كنت عم احكي مع وايكو بالموقع.', thinking: 'وايكو عم يفكّر',
       busy: 'في ضغط عليي هلق. جرّب بعد دقيقة، أو احكي معنا عالواتساب.', off: 'ما قدرت جاوبك هلق. احكي معنا عالواتساب ومنرد عليك.',
       limit: 'وصلنا لحد الأسئلة اليوم. كمّل معنا عالواتساب، أو ارجعلي بكرا.',
@@ -19,7 +19,7 @@
       role: 'YK10 AI assistant', close: 'Close chat', hide: 'Minimise assistant', open: 'Open a chat with Wyko, the AI assistant',
       hi: "Hi, I'm Wyko.", sub: "Tell me about your business and I'll point you to what fits and what it costs.",
       q: ['I need a website', 'I want a bot that replies for me', 'What are the prices?', 'Custom store or Khanak?'], direct: 'Or message us on WhatsApp',
-      ph: 'Type your question...', send: 'Send', note: "AI, and it can make mistakes. Don't share private details.", human: 'Talk to a person', fresh: 'New chat',
+      ph: 'Type your question...', send: 'Send', note: "AI, and it can make mistakes. Our team sees this chat, so don't share private details.", human: 'Talk to a person', fresh: 'New chat',
       wa: 'Continue on WhatsApp', waMsg: 'Hi, I was chatting with Wyko on your website.', thinking: 'Wyko is thinking',
       busy: "I'm busy right now. Try again in a minute, or message us on WhatsApp.", off: "I couldn't answer just now. Message us on WhatsApp and we'll reply.",
       limit: "That's all my questions for today. Continue on WhatsApp, or come back tomorrow.",
@@ -97,14 +97,20 @@
   try { chat = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { /* التخزين مسكّر */ }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(chat)); } catch { /* عادي */ } };
 
+  // رقم قصير لكل محادثة، لحتى تنعرف رسايلها من بعض على تلغرام
+  let chatId = '';
+  const newId = () => { chatId = Math.random().toString(36).slice(2, 6).padEnd(4, '0'); try { sessionStorage.setItem(KEY + '-id', chatId); } catch { /* عادي */ } };
+  try { chatId = sessionStorage.getItem(KEY + '-id') || ''; } catch { /* التخزين مسكّر */ }
+  if (!chatId) newId();
+
   // حد يومي لكل جهاز، لحتى ما يخلّص زائر واحد رصيد اليوم
   const DAILY = 25, DAY_KEY = 'yk-day';
   const today = () => new Date().toLocaleDateString('en-CA');
   const used = () => { try { const d = JSON.parse(localStorage.getItem(DAY_KEY)); return d?.day === today() ? d.n : 0; } catch { return 0; } };
   const count = () => { try { localStorage.setItem(DAY_KEY, JSON.stringify({ day: today(), n: used() + 1 })); } catch { /* التخزين مسكّر */ } };
 
-  // روابط موقعنا وخانك والمواقع يلي عملناها بس، وأي رابط تاني بيضل اسمه بدون رابط
-  const LINK = /\[([^\]\n]{1,80})\]\((\/(?!\/)[\w\-/#]*|https:\/\/(?:khanaksy\.com|(?:hamza-ellawi|zaid-altayan|eng-mohamed-yk10|denta-line)\.netlify\.app)\/?[\w\-/]*)\)/g;
+  // روابط موقعنا وخانك بس، وأي رابط تاني بيضل اسمه بدون رابط
+  const LINK = /\[([^\]\n]{1,80})\]\((\/(?!\/)[\w\-/#]*|https:\/\/khanaksy\.com\/?[\w\-/]*)\)/g;
   const OTHER = /\[([^\]\n]{1,80})\]\([^)\n]*\)/g;
   const words = (box, text, state) => text.split(/(\s+)/).forEach(w => {
     if (!w) return;
@@ -185,7 +191,7 @@
     else try {
       const r = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lang, messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
+        body: JSON.stringify({ lang, id: chatId, messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
       });
       if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}) }; ok = Boolean(d.text); count(); }
       else { const e = await r.json().catch(() => ({})); reply = { role: 'model', text: e.error === 'daily' ? T.limit : r.status === 429 ? T.busy : T.off }; }
@@ -232,7 +238,7 @@
     try { sessionStorage.setItem('yk-small', '1'); } catch { /* عادي */ }
     card.focus({ preventScroll: true });
   });
-  fresh.addEventListener('click', () => { if (busy) return; chat = []; save(); draw(); mood(chatBuddy, 'happy'); input.focus(); });
+  fresh.addEventListener('click', () => { if (busy) return; chat = []; newId(); save(); draw(); mood(chatBuddy, 'happy'); input.focus(); });
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
   input.addEventListener('input', () => { size(); if (!busy) mood(chatBuddy, input.value ? 'read' : 'idle'); });
   input.addEventListener('keydown', e => {

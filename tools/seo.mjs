@@ -103,9 +103,9 @@ write('index.html', index);
 
 // النسخة الإنكليزية: نفس الصفحة، والنص الإنكليزي مكتوب فيها جاهز
 const EN_ATTR = {
-  'موقع عيادات Denta Line': 'Denta Line Clinics website', 'موقع زيد الخير الطيان': 'Zaid Al-Khair Altayan website',
+  'لوحة التحكم بتطبيق عيادات Denta Line': 'Denta Line clinic app dashboard', 'موقع زيد الخير الطيان': 'Zaid Al-Khair Altayan website',
   'موقع ثانوية الفرقان الشرعية': 'Al-Furqan school website', 'موقع محمد حمزة علاوي': 'Mohamed Hamza Allawi website',
-  'موقع المهندس محمد برنجكجي': 'Eng. Mohamed Barnjakji website', 'لعبة من سيربح المليون للرياضيات': 'Maths millionaire game',
+  'موقع المهندس محمد برنجكجي': 'Eng. Mohamed Barnjakji website', 'لوحة التحكم بمنصة المدرّس': 'Teacher platform dashboard',
 };
 let [head, ...rest] = index.replace(BLOCK, () => homeHead('en')).split('<body');
 let body = '<body' + rest.join('<body');
@@ -120,7 +120,8 @@ body = texts(body.replace(/<h3><a href="[a-z-]+\/" (data-i18n="[^"]+")>([^<]*)<\
   .replace(/(<span class="lang-toggle-label">)[^<]*/g, '$1عربي')
   .replace(/fa-arrow-left/g, 'fa-arrow-right');
 const en = (head.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">') + body)
-  .replace(/(href|src)="(assets\/|favicon\.ico)/g, '$1="../$2') + script;
+  .replace(/ <a class="pr-w" href="[a-z-]+\/"[^>]*>[^<]*<\/a>/g, '') // الصفحات الفرعية عربي بس
+  .replace(/(href|src|poster)="(assets\/|favicon\.ico)/g, '$1="../$2') + script;
 write('en/index.html', en);
 
 // ---------- صفحات الخدمات ----------
@@ -129,14 +130,14 @@ const money = o => o.price ? `$${o.price}` : o.from ? `من $${o.from}` : o.text
 const section = s => `
         <section${s.imgs ? ' class="work"' : ''}>
             <h2>${ar(s.h)}</h2>${s.imgs ? `
-            <div class="gal">${s.imgs.map(([f, w, h, alt, cap]) => `<figure><img src="../assets/design/${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${ar(cap)}</figcaption></figure>`).join('')}</div>` : ''}${s.table ? `
+            <div class="gal${s.dir ? ' ' + s.dir : ''}">${s.imgs.map(([f, w, h, alt, cap]) => `<figure><img src="../assets/${s.dir || 'design'}/${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${ar(cap)}</figcaption></figure>`).join('')}</div>` : ''}${s.table ? `
             <div class="tb"><table>
                 <thead><tr>${s.table[0].map(c => `<th scope="col">${ar(c)}</th>`).join('')}</tr></thead>
                 <tbody>${s.table.slice(1).map(r => `<tr><th scope="row">${ar(r[0])}</th>${r.slice(1).map(c => `<td>${c === '—' ? '<span aria-label="مو موجود">—</span>' : ar(c)}</td>`).join('')}</tr>`).join('')}</tbody>
             </table></div>` : ''}${s.p ? `
             <p>${ar(s.p)}</p>` : ''}${s.ul ? `
             <ul>${s.ul.map(x => `<li>${ar(x)}</li>`).join('')}</ul>` : ''}${s.links ? `
-            <ul class="ln">${s.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${ar(t)}</a></li>`).join('')}</ul>` : ''}
+            <ul class="ln">${s.links.map(([t, u]) => `<li><a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${ar(t)}</a></li>`).join('')}</ul>` : ''}
         </section>`;
 
 const page = s => {
@@ -162,17 +163,17 @@ const page = s => {
     <link rel="shortcut icon" href="../favicon.ico">
     <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&display=swap" rel="stylesheet">
+    <script src="../assets/theme.js"></script>
+    <link rel="preload" href="../assets/fonts/alexandria-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/service.css">
+    <link rel="stylesheet" href="../assets/theme.css">
     <link rel="stylesheet" href="../assets/assistant.css">
     <script src="../assets/assistant.js" defer></script>
 </head>
-<body>
+<body class="sv">
     <header class="top">
         <a class="logo" href="../" aria-label="YK10 Software، الصفحة الرئيسية"><b>YK10</b> Software</a>
-        <a href="../#services">كل الخدمات</a>
+        <span><a href="../#services">كل الخدمات</a><button type="button" class="th-b" data-theme-toggle aria-label="الوضع الفاتح" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button></span>
     </header>
     <main>
         <div class="hero">
@@ -234,6 +235,7 @@ ${META.en.desc}
 ## الخدمات والأسعار
 
 ${services.map(s => `- [${s.name}](${base}/${s.slug}/): ${s.offers.map(o => `${o.label}: ${money(o)}${o.extra ? ' ' + o.extra : ''}`).join('، ')}. ${s.lead}`).join('\n')}
+- فيديو إعلاني بالذكاء الاصطناعي: حسب الطلب. ${tr.ar.pr10_d}
 
 المواقع والبوتات والبرامج فيها جولتين تعديل. الدومين مو محسوب بسعرها.
 
