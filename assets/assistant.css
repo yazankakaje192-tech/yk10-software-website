@@ -1,6 +1,6 @@
 /* «وايكو»: مساعد الموقع */
 .yk-a, .yk-a * { box-sizing: border-box; margin: 0; }
-.yk-a { font-family: 'Cairo', sans-serif; line-height: 1.6; font-size: 16px; color: #F4F0E4; --spring: cubic-bezier(.3, 1.5, .5, 1); --out: cubic-bezier(.2, .8, .2, 1); }
+.yk-a { font-family: 'Alexandria', 'Segoe UI', 'SF Arabic', 'Noto Sans Arabic', Tahoma, sans-serif; line-height: 1.6; font-size: 16px; color: #F4F0E4; --spring: cubic-bezier(.3, 1.5, .5, 1); --out: cubic-bezier(.2, .8, .2, 1); }
 .yk-a button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 .yk-a svg { display: block; }
 .yk-a :focus-visible { outline: 3px solid #F3E5AB; outline-offset: 2px; }

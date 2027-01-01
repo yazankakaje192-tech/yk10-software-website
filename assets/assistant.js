@@ -8,19 +8,21 @@
       ask: 'اسأل وايكو', hint: 'بيعرف شغلنا وأسعارنا', hintPrices: 'محتار شو بدك؟ اسألني', hintProjects: 'بدك شي متل هدول؟',
       role: 'مساعد YK10 الذكي', close: 'سكّر المحادثة', hide: 'صغّر المساعد', open: 'افتح المحادثة مع وايكو، المساعد الذكي',
       hi: 'أهلين، أنا وايكو.', sub: 'احكيلي عن شغلك، وبدلّك شو بيناسبك وقديش بيكلّف.',
-      q: ['شو بيناسب محل ألبسة؟', 'كم سعر المتجر الإلكتروني؟', 'شو الفرق بين متجر خاص وخانك؟', 'بدي بوت يرد عن شغلي'],
+      q: ['بدي موقع لشغلي', 'بدي بوت يرد عني', 'كم الأسعار؟', 'متجر خاص ولا خانك؟'], direct: 'أو احكي معنا عالواتساب',
       ph: 'اكتب سؤالك...', send: 'ابعت', note: 'ذكاء اصطناعي وممكن يغلط. لا تكتب معلومات خاصة.', human: 'احكي مع إنسان', fresh: 'محادثة جديدة',
       wa: 'كمّل عالواتساب', waMsg: 'مرحبا، كنت عم احكي مع وايكو بالموقع.', thinking: 'وايكو عم يفكّر',
       busy: 'في ضغط عليي هلق. جرّب بعد دقيقة، أو احكي معنا عالواتساب.', off: 'ما قدرت جاوبك هلق. احكي معنا عالواتساب ومنرد عليك.',
+      limit: 'وصلنا لحد الأسئلة اليوم. كمّل معنا عالواتساب، أو ارجعلي بكرا.',
     },
     en: {
       ask: 'Ask Wyko', hint: 'Knows our work and prices', hintPrices: 'Not sure what you need?', hintProjects: 'Want something like these?',
       role: 'YK10 AI assistant', close: 'Close chat', hide: 'Minimise assistant', open: 'Open a chat with Wyko, the AI assistant',
       hi: "Hi, I'm Wyko.", sub: "Tell me about your business and I'll point you to what fits and what it costs.",
-      q: ['What suits a clothes shop?', 'How much is an online store?', 'Custom store or Khanak?', 'I want a bot that replies for me'],
+      q: ['I need a website', 'I want a bot that replies for me', 'What are the prices?', 'Custom store or Khanak?'], direct: 'Or message us on WhatsApp',
       ph: 'Type your question...', send: 'Send', note: "AI, and it can make mistakes. Don't share private details.", human: 'Talk to a person', fresh: 'New chat',
       wa: 'Continue on WhatsApp', waMsg: 'Hi, I was chatting with Wyko on your website.', thinking: 'Wyko is thinking',
       busy: "I'm busy right now. Try again in a minute, or message us on WhatsApp.", off: "I couldn't answer just now. Message us on WhatsApp and we'll reply.",
+      limit: "That's all my questions for today. Continue on WhatsApp, or come back tomorrow.",
     },
   }[lang];
 
@@ -95,6 +97,12 @@
   try { chat = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { /* التخزين مسكّر */ }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(chat)); } catch { /* عادي */ } };
 
+  // حد يومي لكل جهاز، لحتى ما يخلّص زائر واحد رصيد اليوم
+  const DAILY = 25, DAY_KEY = 'yk-day';
+  const today = () => new Date().toLocaleDateString('en-CA');
+  const used = () => { try { const d = JSON.parse(localStorage.getItem(DAY_KEY)); return d?.day === today() ? d.n : 0; } catch { return 0; } };
+  const count = () => { try { localStorage.setItem(DAY_KEY, JSON.stringify({ day: today(), n: used() + 1 })); } catch { /* التخزين مسكّر */ } };
+
   // روابط موقعنا وخانك والمواقع يلي عملناها بس، وأي رابط تاني بيضل اسمه بدون رابط
   const LINK = /\[([^\]\n]{1,80})\]\((\/(?!\/)[\w\-/#]*|https:\/\/(?:khanaksy\.com|(?:hamza-ellawi|zaid-altayan|eng-mohamed-yk10|denta-line)\.netlify\.app)\/?[\w\-/]*)\)/g;
   const OTHER = /\[([^\]\n]{1,80})\]\([^)\n]*\)/g;
@@ -141,13 +149,14 @@
       b.addEventListener('click', () => ask(q));
       s.append(b);
     });
+    s.append(el('a', 'yk-wa', { textContent: T.direct, href: waLink(T.waMsg), target: '_blank', rel: 'noopener' }));
     log.append(s);
   };
   const draw = () => {
     log.replaceChildren();
     fresh.hidden = !chat.length;
     if (chat.length) chat.forEach(m => bubble(m)); else start();
-    log.scrollTop = log.scrollHeight;
+    log.scrollTop = chat.length ? log.scrollHeight : 0;
   };
   const talk = ms => {
     clearTimeout(talkTimer);
@@ -172,13 +181,14 @@
     clearTimeout(talkTimer); mood(chatBuddy, 'think');
 
     let reply, ok = false;
-    try {
+    if (used() >= DAILY) reply = { role: 'model', text: T.limit };
+    else try {
       const r = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ lang, messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
       });
-      if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}) }; ok = Boolean(d.text); }
-      else reply = { role: 'model', text: r.status === 429 ? T.busy : T.off };
+      if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}) }; ok = Boolean(d.text); count(); }
+      else { const e = await r.json().catch(() => ({})); reply = { role: 'model', text: e.error === 'daily' ? T.limit : r.status === 429 ? T.busy : T.off }; }
     } catch { /* النت مقطوع أو السيرفر ما رد */ }
     if (!ok) reply = { role: 'model', text: reply?.text || T.off, wa: `${T.waMsg}\n${text}` };
 
@@ -214,6 +224,8 @@
     send.disabled = busy || !input.value.trim();
   };
   card.addEventListener('click', open);
+  // أي زر عليه data-wyko بيفتح المحادثة
+  document.querySelectorAll('[data-wyko]').forEach(b => { b.hidden = false; b.addEventListener('click', open); });
   shut.addEventListener('click', close);
   hide.addEventListener('click', () => {
     root.classList.add('small');

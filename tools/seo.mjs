@@ -13,7 +13,7 @@ import { services } from './services.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NETLIFY = 'https://yk10-software.netlify.app';
 const PHONE = '963992481591';
-const EMAIL = 'yk10.softwer@gmail.com';
+const EMAIL = 'info@yk10.sy';
 const read = f => readFileSync(join(ROOT, f), 'utf8');
 const write = (f, s) => { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -91,24 +91,27 @@ const homeHead = lang => {
 const BLOCK = /<!-- SEO:START[\s\S]*?<!-- SEO:END -->/;
 must(BLOCK.test(index), 'علامات SEO:START / SEO:END ناقصة بـ index.html');
 index = index.replace(BLOCK, () => homeHead('ar'));
+// النص العربي المكتوب بالصفحة بينأخد من translations، لحتى ما يختلفوا
+const TEXT = /<(\w+)([^>]*\sdata-i18n="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/g;
+const texts = (html, d) => html.replace(TEXT, (all, tag, attrs, key) => {
+  must(d[key] !== undefined, 'ناقص ترجمة: ' + key);
+  return `<${tag}${attrs}>${/data-i18n-html/.test(attrs) ? d[key] : esc(d[key])}</${tag}>`;
+});
+const js = index.lastIndexOf('<script>');
+index = texts(index.slice(0, js), tr.ar).replace(/<[^>]*data-i18n-placeholder="([^"]+)"[^>]*>/g, (m, key) => m.replace(/\splaceholder="[^"]*"/, ` placeholder="${esc(tr.ar[key])}"`)) + index.slice(js);
 write('index.html', index);
 
 // النسخة الإنكليزية: نفس الصفحة، والنص الإنكليزي مكتوب فيها جاهز
 const EN_ATTR = {
-  'شعار ثانوية الفرقان الشرعية': 'Al-Furqan Islamic Secondary School logo', 'هوية مشروع م. محمد': 'Eng. Mohamed project identity',
-  'صورة مشروع محمد حمزة علاوي': 'Mohamed Hamza Allawi project', 'صورة مشروع زيد الخير الطيان': 'Zaid Al-Khair Altayan project',
-  'شعار عيادة Denta Line': 'Denta Line clinic logo', 'شعار لعبة من سيربح المليون': 'Who Wants to Be a Millionaire math game logo',
+  'موقع عيادات Denta Line': 'Denta Line Clinics website', 'موقع زيد الخير الطيان': 'Zaid Al-Khair Altayan website',
+  'موقع ثانوية الفرقان الشرعية': 'Al-Furqan school website', 'موقع محمد حمزة علاوي': 'Mohamed Hamza Allawi website',
+  'موقع المهندس محمد برنجكجي': 'Eng. Mohamed Barnjakji website', 'لعبة من سيربح المليون للرياضيات': 'Maths millionaire game',
 };
 let [head, ...rest] = index.replace(BLOCK, () => homeHead('en')).split('<body');
 let body = '<body' + rest.join('<body');
 const cut = body.lastIndexOf('<script>');
 let script = body.slice(cut); body = body.slice(0, cut);
-body = body
-  .replace(/<h3><a href="[a-z-]+\/" (data-i18n="[^"]+")>([^<]*)<\/a><\/h3>/g, '<h3 $1>$2</h3>')
-  .replace(/<(\w+)([^>]*\sdata-i18n="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/g, (all, tag, attrs, key) => {
-    const v = tr.en[key]; must(v !== undefined, 'ناقص ترجمة: ' + key);
-    return `<${tag}${attrs}>${/data-i18n-html/.test(attrs) ? v : esc(v)}</${tag}>`;
-  })
+body = texts(body.replace(/<h3><a href="[a-z-]+\/" (data-i18n="[^"]+")>([^<]*)<\/a><\/h3>/g, '<h3 $1>$2</h3>'), tr.en)
   .replace(/<[^>]*data-i18n-(placeholder|aria)="([^"]+)"[^>]*>/g, (t, kind, key) =>
     t.replace(kind === 'aria' ? /aria-label="[^"]*"/ : /\splaceholder="[^"]*"/, kind === 'aria' ? `aria-label="${esc(tr.en[key])}"` : ` placeholder="${esc(tr.en[key])}"`))
   .replace(/(alt)="([^"]*)"/g, (t, a, v) => EN_ATTR[v] ? `alt="${EN_ATTR[v]}"` : t)
@@ -161,7 +164,7 @@ const page = s => {
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/service.css">
     <link rel="stylesheet" href="../assets/assistant.css">
     <script src="../assets/assistant.js" defer></script>
@@ -177,9 +180,9 @@ const page = s => {
                 <nav aria-label="مسار الصفحة"><a href="../">الرئيسية</a> / <span>${ar(s.name)}</span></nav>
                 <h1>${ar(s.h1)}</h1>
                 <p class="lead">${ar(s.lead)}</p>
-                <a class="btn" href="${wa(s.msg)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>
+                <a class="btn" href="${wa(s.msg)}" target="_blank" rel="noopener">اطلبها عالواتساب</a>${s.wyko ? '\n                <button type="button" class="try" data-wyko hidden>جرّب وايكو، مساعد موقعنا</button>' : ''}
             </div>
-            <div class="price">
+            <div class="price${s.offers.length > 3 ? ' many' : ''}">
                 ${s.offers.map(o => `<div class="of"><span>${ar(o.label)}</span><b>${ar(money(o))}</b>${o.extra ? `<small>${ar(o.extra)}</small>` : ''}</div>`).join('\n                ')}
                 <ul>${s.includes.map(x => `<li>${ar(x)}</li>`).join('')}</ul>
             </div>

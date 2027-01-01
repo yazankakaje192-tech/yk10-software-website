@@ -347,3 +347,70 @@ html[dir="ltr"] .pr-n { text-align: left; }
 
 /* مكان للمساعد وزر الواتساب بأسفل القصة عالموبايل */
 @media (max-width: 600px) { .st-foot { gap: 14px; } .st-bar { width: 22vw; } }
+
+/* ---------- المشاريع: لقطة حقيقية من كل موقع ---------- */
+.pj-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+.pj { display: flex; flex-direction: column; }
+.pj img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #2E2A1F; background: #111; }
+.pj-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 18px 4px 0; }
+.pj h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.6; grid-column: 1; }
+.pj p { color: #B9B4A6; line-height: 1.8; grid-column: 1; text-wrap: pretty; }
+.pj-a { grid-column: 2; grid-row: 1 / span 2; font-weight: 700; padding: 11px 18px; border-radius: 12px; border: 1.5px solid #D4AF37; color: #F3E5AB; transition: background .2s, color .2s; white-space: nowrap; }
+.pj-a:hover { background: #D4AF37; color: #14110A; }
+.pj-a:focus-visible { outline: 3px solid #F3E5AB; outline-offset: 4px; }
+
+/* ---------- ليش YK10 ---------- */
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.why h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 800; line-height: 1.35; }
+.why-d { font-size: 1.15rem; line-height: 1.95; color: #CFCABD; margin: 14px 0 28px; max-width: 30em; text-wrap: pretty; }
+.why ul { display: grid; gap: 12px; font-weight: 500; }
+.why li { position: relative; line-height: 1.75; }
+.why ul li { padding-inline-start: 26px; }
+.why ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .82em; width: 12px; height: 3px; border-radius: 2px; background: #D4AF37; }
+.why h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 22px; }
+.why ol { counter-reset: s; }
+.why ol li { counter-increment: s; padding: 0 0 28px; padding-inline-start: 64px; }
+.why ol li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #211D12; color: #E3C35A; font-weight: 800; font-size: 1.15rem; }
+.why ol li:last-child::before { background: #D4AF37; color: #14110A; }
+.why ol li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 20px; top: 50px; bottom: 8px; width: 2px; background: #3A3320; }
+.why h4 { font-size: 1.12rem; font-weight: 700; }
+.why ol p { color: #B9B4A6; }
+@media (max-width: 900px) { .why { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+@media (max-width: 700px) {
+    .pj-g { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .pj-b { grid-template-columns: minmax(0, 1fr); }
+    .pj-a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 12px; }
+}
+
+/* ---------- ضبط الخط Alexandria (أعرض من غيره) ---------- */
+.st-h { font-size: clamp(2rem, 4vw, 3.45rem); line-height: 1.38; }
+h1.st-h { font-size: clamp(1.8rem, 3.65vw, 3.1rem); }
+html[lang="en"] .st-h { font-size: clamp(1.8rem, 3.6vw, 3.1rem); line-height: 1.2; }
+.pr-n { letter-spacing: .02em; }
+.pr-b { white-space: nowrap; }
+.chat { font-size: 2.8cqw; gap: 1.5cqw; line-height: 1.45; }
+@media (min-width: 1024px) {
+    .pr-r { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.8fr) 11.5rem 10rem; gap: 24px; }
+    .pr-c { font-size: 1.35rem; }
+}
+@media (max-width: 600px) { h1.st-h { font-size: 1.7rem; } .st-h { font-size: 1.85rem; line-height: 1.34; } .pr-c { font-size: 1.25rem; } }
+
+/* ---------- تقصير الموبايل وزر واحد عائم ---------- */
+.intro dl { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 64px; }
+.pr-r .pr-w { font: inherit; font-weight: 700; color: #E3C35A; background: none; border: 0; padding: 6px 0; cursor: pointer; text-align: start; text-decoration: underline; text-underline-offset: 5px; }
+.pr-r .pr-w:hover { color: #F3E5AB; }
+.form-n { text-align: center; font-size: .9rem; color: #B9B4A6; }
+.pj-more { display: none; }
+.pj:focus { outline: none; }
+@media (max-width: 1023px) { .pr-r > div:not(.pr-c) { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 700px) {
+    .st.on { height: calc(var(--n) * 62vh); height: calc(var(--n) * 62svh); }
+    .pj-g:not(.all) .pj:nth-child(n+4) { display: none; }
+    .pj-more { display: block; width: 100%; margin-top: 36px; padding: 13px; border-radius: 12px; border: 1.5px solid #D4AF37; background: none; color: #F3E5AB; font: inherit; font-weight: 700; cursor: pointer; }
+}
+@media (max-width: 600px) { body:has(.yk-a) #floating-wa { display: none; } }
+@media (max-width: 700px) {
+    main > section.py-24 { padding-top: 56px; padding-bottom: 56px; }
+    main > section .mb-16 { margin-bottom: 32px; }
+    .pr-r { padding: 18px 0; }
+}
