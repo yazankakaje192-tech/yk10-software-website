@@ -15,6 +15,13 @@
       role: 'مساعد YK10 الذكي', close: 'سكّر المحادثة', hide: 'صغّر المساعد', open: 'افتح المحادثة مع وايكو، المساعد الذكي',
       hi: 'أهلين، أنا وايكو.', sub: 'شركة أو عيادة أو مكتب؟ ولا محل أو مطعم؟ احكيلي، وبدلّك شو بيناسبك وقديش بيكلّف.',
       q: ['بدي نظام أو موقع لشركتي', 'عندي محل وبدي متجر إلكتروني', 'شو طرق الدفع عندكم؟', 'بدي مساعد ذكي متلك على واتساب'],
+      // ردود الأزرار الجاهزة: من هون دغري، بدون ما نستنى الذكاء. إذا تغيّر سعر أو طريقة دفع، عدّلها هون كمان
+      a: [
+        ['أهلاً فيك. شو أكتر شي بدك ياه؟', ['نظام ينظّم الشغل', 'موقع يعرّف عن الشركة', 'التنين سوا']],
+        ['حلو. بدك تجرّب باشتراك شهري، ولا بدك متجر خاص بتدفع سعره مرة وحدة؟', ['بدي جرّب باشتراك شهري', 'بدي متجر خاص وبدفع مرة وحدة']],
+        ['شام كاش بالليرة السورية، أو سيريتل كاش.\nكاش باليد داخل دمشق وريفها.\nحوالة أو تحويل بنكي، أو عملات رقمية متل USDT.\nحجز الدومين لحاله بشام كاش بس.'],
+        ['بيزبط. $35 تجهيز و$10 بالشهر، لحد 1,500 رسالة. بيعرف شغلك وأسعارك، وبيرد على زباينك حتى وإنت نايم. شو نوع شغلك؟'],
+      ],
       ph: 'اكتب سؤالك...', send: 'ابعت', note: 'ذكاء اصطناعي وممكن يغلط. فريقنا بيشوف المحادثة، فلا تكتب معلومات خاصة.', fresh: 'محادثة جديدة',
       wa: 'كمّل عالواتساب', waMsg: 'مرحبا، كنت عم احكي مع وايكو بالموقع.', thinking: 'وايكو عم يفكّر',
       busy: 'في ضغط عليي هلق. جرّب بعد دقيقة، أو احكي معنا عالواتساب.', off: 'ما قدرت جاوبك هلق. احكي معنا عالواتساب ومنرد عليك.',
@@ -31,6 +38,12 @@
       role: 'YK10 AI assistant', close: 'Close chat', hide: 'Minimise assistant', open: 'Open a chat with Wyko, the AI assistant',
       hi: "Hi, I'm Wyko.", sub: "A company, clinic, or office? Or a shop or restaurant? Tell me, and I'll point you to what fits and what it costs.",
       q: ['I need a system or site for my company', 'I have a shop and want an online store', 'How can I pay?', 'I want an assistant like you on WhatsApp'],
+      a: [
+        ['Welcome. What do you need most?', ['A system to run the work', 'A site that presents the company', 'Both']],
+        ['Nice. Do you want to try a monthly plan first, or a store of your own that you pay for once?', ['Try a monthly plan', 'My own store, paid once']],
+        ['Sham Cash in Syrian pounds, or Syriatel Cash.\nCash in hand in Damascus and Rural Damascus.\nA money or bank transfer, or digital currency such as USDT.\nDomain booking on its own is by Sham Cash only.'],
+        ['Sure. $35 to set up and $10 a month, up to 1,500 messages. It knows your work and prices, and replies to customers even while you sleep. What do you do?'],
+      ],
       ph: 'Type your question...', send: 'Send', note: "AI, can make mistakes. Our team sees this chat, so don't share private details.", fresh: 'New chat',
       wa: 'Continue on WhatsApp', waMsg: 'Hi, I was chatting with Wyko on your website.', thinking: 'Wyko is thinking',
       busy: "I'm busy right now. Try again in a minute, or message us on WhatsApp.", off: "I couldn't answer just now. Message us on WhatsApp and we'll reply.",
@@ -158,12 +171,12 @@
     if (!w) return;
     if (/^\s+$/.test(w)) return box.append(w);
     const s = el('span', 'yk-w', { textContent: w });
-    s.style.animationDelay = Math.min(state.n++ * state.step, 1800) + 'ms';
+    s.style.animationDelay = Math.min(state.n++ * state.step, 700) + 'ms';
     box.append(s);
   });
   const fill = (box, text, animate) => {
     if (lang === 'ar') text = text.replace(/\$(?=\d)/g, '\u200e$'); // الدولار قبل الرقم
-    const state = { n: 0, step: animate ? 32 : 0 };
+    const state = { n: 0, step: animate ? 16 : 0 };
     text.split(/\n+/).filter(Boolean).forEach(line => {
       const p = el('p');
       let at = 0;
@@ -179,7 +192,7 @@
       box.append(p);
     });
     if (!animate) box.classList.add('still');
-    return Math.min(state.n * state.step, 1800);
+    return Math.min(state.n * state.step, 700);
   };
   const bubble = (m, animate) => {
     const box = el('div', 'yk-msg ' + (m.role === 'user' ? 'me' : 'bot'));
@@ -232,9 +245,10 @@
     fresh.hidden = false;
     bubble(chat.at(-1));
     input.value = ''; size();
-    const next = text === T.quiz ? [T.quiz1, 1] : step === 1 ? [T.quiz2, 2] : null;
+    const ready = chat.length === 1 && T.a[T.q.indexOf(text)];
+    const next = text === T.quiz ? [T.quiz1, 1] : step === 1 ? [T.quiz2, 2] : ready ? [ready, 0] : null;
     if (next) {
-      chat.push({ role: 'model', text: next[0][0], opts: next[0][1], quiz: next[1] });
+      chat.push({ role: 'model', text: next[0][0], opts: next[0][1], quiz: next[1], local: true });
       const { ms } = bubble(chat.at(-1), true);
       talk(ms); save(); busy = false; size();
       return log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
@@ -250,7 +264,7 @@
     else try {
       const r = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lang, id: chatId, tone: full ? 'full' : 'short', quiz: step === 2, messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
+        body: JSON.stringify({ lang, id: chatId, tone: full ? 'full' : 'short', quiz: step === 2, local: chat.every(m => m.role === 'user' || m.local), messages: chat.slice(-11).map(({ role, text }) => ({ role, text })) }),
       });
       if (r.ok) { const d = await r.json(); reply = { role: 'model', text: d.text, ...(d.wa ? { wa: d.wa } : {}), ...(d.opts ? { opts: d.opts } : {}), ...(d.domains ? { domains: d.domains } : {}) }; ok = Boolean(d.text); count(); }
       else { const e = await r.json().catch(() => ({})); reply = { role: 'model', text: e.error === 'daily' ? T.limit : r.status === 429 ? T.busy : T.off }; }

@@ -414,10 +414,10 @@ html[lang="en"] .st-h { font-size: clamp(1.8rem, 3.6vw, 3.1rem); line-height: 1.
 .vd li { position: relative; line-height: 1.75; padding-inline-start: 26px; }
 .vd li::before { content: ""; position: absolute; inset-inline-start: 0; top: .82em; width: 12px; height: 3px; border-radius: 2px; background: #D4AF37; }
 .vd .pr-b { display: inline-block; margin: 0; }
-.vd-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+.vd-g { display: grid; grid-template-columns: repeat(3, minmax(0, 290px)); justify-content: center; gap: 24px 32px; }
 .vd video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 1px solid #2E2A1F; background: #111; }
 .vd figcaption { margin-top: 10px; color: #B9B4A6; font-size: .92rem; line-height: 1.7; text-wrap: balance; }
-@media (max-width: 900px) { .vd { gap: 32px; } .vd-t { grid-template-columns: minmax(0, 1fr); } .vd-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } }
+@media (max-width: 900px) { .vd { gap: 32px; } .vd-t { grid-template-columns: minmax(0, 1fr); } .vd-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .vd-g figure:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } }
 
 /* ---------- صور المشاريع كاملة ---------- */
 .pj > img { cursor: zoom-in; }

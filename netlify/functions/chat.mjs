@@ -3,7 +3,7 @@ import { services } from '../../tools/services.mjs';
 import { notify } from '../telegram.mjs';
 import { checkAll, isSy, parse } from '../domains.mjs';
 
-const MODEL = 'gemini-3.5-flash-lite';
+const MODEL = 'gemini-3.5-flash-lite', BACKUP = 'gemini-3.1-flash-lite';
 const MAX_MESSAGES = 11, MAX_CHARS = 600, MAX_REPLY = 2500;
 
 const price = o => (o.price ? `$${o.price}` : o.from ? `من $${o.from}` : o.text || 'حسب الطلب') + (o.extra ? ` (${o.extra})` : '');
@@ -134,8 +134,8 @@ async function answer(req, seen) {
   // بس موقعنا بيقدر يستخدم المساعد
   if (origin && origin.replace(/^https?:\/\//, '') !== new URL(req.url).host) return json(403, { error: 'origin' });
 
-  let messages, id, tone, quiz, lang;
-  try { ({ messages, id, tone, quiz, lang } = await req.json()); } catch { return json(400, { error: 'json' }); }
+  let messages, id, tone, quiz, lang, local;
+  try { ({ messages, id, tone, quiz, lang, local } = await req.json()); } catch { return json(400, { error: 'json' }); }
   const valid = Array.isArray(messages) && messages.length > 0 && messages.length <= MAX_MESSAGES
     && messages.every(m => (m?.role === 'user' || m?.role === 'model') && typeof m.text === 'string' && m.text.trim() && m.text.length <= (m.role === 'user' ? MAX_CHARS : MAX_REPLY))
     && messages.at(-1).role === 'user';
@@ -144,7 +144,9 @@ async function answer(req, seen) {
   const turns = messages.slice(messages.findIndex(m => m.role === 'user'));
 
   const played = quiz === true && turns.length >= 5; // لعبة «احزر»: أول مرة منعرف عن المحادثة
-  Object.assign(seen, { q: played ? turns.filter(m => m.role === 'user').slice(-3).map(m => m.text).join(' ← ') : turns.at(-1).text, first: turns.length === 1 || played, id: /^[a-z0-9]{4}$/.test(id) ? id : '' });
+  // الأزرار الجاهزة بترد من الصفحة نفسها، فأول رسالة بتوصلنا معها يلي قبلها
+  const fresh = played || (local === true && turns.length > 1);
+  Object.assign(seen, { q: fresh ? turns.filter(m => m.role === 'user').slice(-3).map(m => m.text).join(' ← ') : turns.at(-1).text, first: turns.length === 1 || fresh, id: /^[a-z0-9]{4}$/.test(id) ? id : '' });
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) { console.error('GEMINI_API_KEY ناقص بإعدادات Netlify'); return json(503, { error: 'no_key' }); }
@@ -158,25 +160,26 @@ async function answer(req, seen) {
     ...(foreign ? ["IMPORTANT: the customer's last message is not in Arabic. Write your whole reply, link names, and the [[WA: ...]] line in the customer's language."] : [])].join('\n\n');
 
   const contents = turns.map(m => ({ role: m.role, parts: [{ text: m.text }] }));
-  // جوجل أوقات بيكون عليه ضغط (503) وبيرجع بعد ثانية، فمنجرّب لحد 3 مرات
-  const ask = async (tools = true) => {
-    const go = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] }, contents, tools: TOOLS,
-        toolConfig: { functionCallingConfig: { mode: tools ? 'AUTO' : 'NONE' } },
-        generationConfig: { maxOutputTokens: 2000, thinkingConfig: { thinkingLevel: 'low' } },
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-    let r = await go();
-    for (const ms of [500, 1200]) {
-      if (r.status < 500) break;
-      await new Promise(ok => setTimeout(ok, ms));
-      r = await go();
+  // السرعة: بدون تفكير طويل، وما منستنى نداء عالق. إذا جوجل مشغول أو علق، منجرّب الموديل الاحتياطي دغري
+  const ask = async (tools, models) => {
+    let last;
+    for (const model of models) {
+      try {
+        last = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] }, contents, tools: TOOLS,
+            toolConfig: { functionCallingConfig: { mode: tools ? 'AUTO' : 'NONE' } },
+            generationConfig: { maxOutputTokens: 2000, thinkingConfig: { thinkingLevel: 'minimal' } },
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (last.ok) return last;
+      } catch (e) { console.error('Gemini:', model, e.name); }
     }
-    return r;
+    if (!last) throw new Error('timeout');
+    return last;
   };
 
   // وايكو بيفحص الأسماء، ونحنا منراجع وراه: أي اسم بالرد لازم يكون مفحوص، والمحجوز ما بيطلع كاقتراح
@@ -185,7 +188,8 @@ async function answer(req, seen) {
   let data, text = '', fixed = false;
   for (let round = 0; round < 4; round++) {
     let r;
-    try { r = await ask(round < 3); } catch (e) { console.error('Gemini:', e.name); return json(504, { error: 'timeout' }); }
+    // بنص فحص الأسماء منضل على نفس الموديل
+    try { r = await ask(round < 3, round ? [MODEL, MODEL] : [MODEL, BACKUP, MODEL]); } catch (e) { console.error('Gemini:', e.name); return json(504, { error: 'timeout' }); }
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
       console.error('Gemini:', r.status, e.error?.status, e.error?.message);
